@@ -1,0 +1,23 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for the main WitCode window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-witcode-rpc-open",
+    "allow-witcode-rpc-send",
+    "allow-witcode-rpc-close",
+    "allow-witcode-platform-call",
+    "allow-witcode-platform-subscribe",
+    "allow-witcode-platform-unsubscribe",
+    "allow-witcode-platform-respond",
+    "allow-witcode-hub-peer-connect",
+    "allow-witcode-hub-peer-disconnect",
+    "allow-witcode-hub-peer-respond",
+    "allow-witcode-hub-peer-status",
+    "allow-witcode-sandbox-owner",
+    "allow-witcode-sandbox-register-content",
+    "allow-witcode-sandbox-release-content"
+  ]
+}

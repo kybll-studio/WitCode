@@ -1,0 +1,14 @@
+[package]
+name = "witcode-extension-supervisor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode extension host supervisor: manages the Node extension host process over newline-delimited JSON-RPC"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["process", "io-util"] }
+witcode-shared = { path = "../witcode-shared" }

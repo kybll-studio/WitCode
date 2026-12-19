@@ -1,0 +1,31 @@
+WitCode
+Copyright 2026 杭州空雨不流泪个人工作室 KYBLL .Inc
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+Third-party notices
+-------------------
+
+1. ui/vendor/witcode/
+   This directory contains read-only runtime packages derived from third-party
+   open-source software licensed under the Apache License 2.0.
+   See ui/vendor/witcode/LICENSE and ui/vendor/witcode/NOTICE.md for upstream
+   copyright notices, third-party component notices and usage risk disclosures.
+
+2. Third-party dependencies
+   Rust crates resolved in Cargo.lock / src-tauri/Cargo.lock and npm packages
+   resolved in package-lock.json / ui/pnpm-lock.yaml are distributed under
+   their own respective licenses. Review the license of each dependency before
+   redistributing or modifying it.
+
+3. Plugins under plugins/
+   First-party plugin sources shipped with WitCode. The manifest, grants and
+   host policy decide which capabilities a plugin may use; installing or
+   enabling a plugin grants no permission beyond that policy. Computer Use
+   runtime components (if any, provided separately by the user) remain subject
+   to their own licenses.
+
+4. Brand assets
+   The names, logos and icons of WitCode are the trademarks of their owner.
+   Use of the Apache-2.0 license does not grant trademark rights.

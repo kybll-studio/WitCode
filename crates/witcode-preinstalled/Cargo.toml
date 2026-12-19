@@ -1,0 +1,19 @@
+[package]
+name = "witcode-preinstalled"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 preinstalled tools core installer: contract types, verified download, safe tar.gz extraction, atomic installation layout, lifecycle, entry sync and progress events."
+
+[dependencies]
+flate2 = "1"
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "stream", "system-proxy"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11.3"
+tar = "0.4"
+thiserror = { workspace = true }
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "sync", "time", "macros", "fs", "io-util", "process", "net"] }
+tracing = { workspace = true }
+url = "2.5.9"

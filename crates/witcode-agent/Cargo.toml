@@ -1,0 +1,19 @@
+[package]
+name = "witcode-agent"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Native Rust implementation of the WitCode v4.2.0 agent runtime core: turn state machine, session events, context assembly, compaction policy/microcompact/prompt logic, system reminders and provider/tool/permission abstractions."
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
+tracing = "0.1.44"
+sha2 = "0.11.3"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }

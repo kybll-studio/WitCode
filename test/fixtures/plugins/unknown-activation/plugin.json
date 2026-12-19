@@ -1,0 +1,9 @@
+{
+  "name": "unknown-activation",
+  "version": "0.1.0",
+  "description": "Declares an activation event that v0 does not support.",
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "activationEvents": ["onWhatever"]
+  }
+}

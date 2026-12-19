@@ -1,0 +1,25 @@
+{
+  "name": "bridge-probe-plugin",
+  "version": "1.0.0",
+  "description": "WitCode extension supervisor bridge and Stage A capability probe",
+  "extension": {
+    "engines": { "witcode": "^1.4.0" },
+    "main": "./extension.js",
+    "activationEvents": ["onAvailable"],
+    "grants": ["notifications"],
+    "protocols": { "sessions": 1, "rows": 4 },
+    "contributes": {
+      "commands": [
+        { "id": "pid", "title": "Process id" },
+        { "id": "log", "title": "Write a log line" },
+        { "id": "crash", "title": "Crash extension host" },
+        { "id": "call", "title": "Call a host capability" },
+        { "id": "subscribe", "title": "Subscribe to a capability" },
+        { "id": "unsubscribe", "title": "Unsubscribe from a capability" },
+        { "id": "last-events", "title": "Return recorded subscription events" },
+        { "id": "open-view", "title": "Open a view through views.open" }
+      ],
+      "views": [{ "id": "panel", "title": "Probe Panel" }]
+    }
+  }
+}

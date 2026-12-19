@@ -1,0 +1,33 @@
+{
+  "name": "hello",
+  "version": "0.1.0",
+  "description": "Minimal declarative WitCode plugin: one tool, one UI slot, one hook.",
+  "license": "Apache-2.0",
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "activationEvents": ["onStartup"],
+    "grants": [],
+    "contributes": {
+      "tools": [
+        {
+          "id": "hello.echo",
+          "name": "hello_echo",
+          "description": "Echo the provided text.",
+          "input_schema": { "type": "object" },
+          "output_safety": "exact",
+          "risk_level": "low",
+          "side_effect_scope": "none"
+        }
+      ],
+      "ui_slots": [
+        {
+          "id": "hello.sidebar",
+          "slot": "main.sidebar",
+          "cardinality": "many",
+          "scope": "session"
+        }
+      ],
+      "hooks": [{ "id": "hello.audit", "event": "session/created" }]
+    }
+  }
+}

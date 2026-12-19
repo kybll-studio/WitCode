@@ -1,0 +1,2230 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "packages/desktop/src/preload/index.ts",
+  "summary": {
+    "topLevelApi": 157,
+    "methods": 111,
+    "events": 46,
+    "properties": 0,
+    "platformChannelKeysReferenced": 148,
+    "otherExposures": 2
+  },
+  "api": [
+    {
+      "name": "acknowledgePostUpdateReleaseNotes",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "AcknowledgePostUpdateReleaseNotes"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1056
+    },
+    {
+      "name": "activateOrSetWorkspace",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ActivateOrSetWorkspace"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 445
+    },
+    {
+      "name": "bindRemoteWorkspaceSessionContext",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BindRemoteWorkspaceSessionContext"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 341
+    },
+    {
+      "name": "browserViewAttachGuest",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewAttachGuest"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 924
+    },
+    {
+      "name": "browserViewCloseTab",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewCloseTabFromRenderer"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 937
+    },
+    {
+      "name": "browserViewDetachGuest",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewDetachGuest"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 935
+    },
+    {
+      "name": "browserViewEnsureResident",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewEnsureResident"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 945
+    },
+    {
+      "name": "browserViewLoadUrl",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewLoadUrl"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 920
+    },
+    {
+      "name": "browserViewPromoteDraftTabs",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewPromoteDraftTabs"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 941
+    },
+    {
+      "name": "browserViewReportResidency",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewReportResidency"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 939
+    },
+    {
+      "name": "browserViewRestoreTabs",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewRestoreTabs"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 947
+    },
+    {
+      "name": "browserViewScreenshotSurfaceReady",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewScreenshotSurfaceReady"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 635
+    },
+    {
+      "name": "browserViewSuspendReady",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewSuspendReady"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 943
+    },
+    {
+      "name": "browserViewUpdateViewport",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewUpdateViewport"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 952
+    },
+    {
+      "name": "canOpenCommunity",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "CanOpenCommunity"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 810
+    },
+    {
+      "name": "cancelCuaPermissionOnboarding",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "CancelCuaPermissionOnboarding"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 820
+    },
+    {
+      "name": "cancelPendingRemoteConnection",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "CancelPendingRemoteConnection"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 337
+    },
+    {
+      "name": "cancelUpdateDownload",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "CancelUpdateDownload"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1011
+    },
+    {
+      "name": "captureBrowserGuestPage",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "CaptureBrowserGuestPage"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 406
+    },
+    {
+      "name": "captureWindowScreenshot",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "CaptureWindowScreenshot"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 918
+    },
+    {
+      "name": "clearEmbeddedBrowserData",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ClearEmbeddedBrowserData"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 958
+    },
+    {
+      "name": "clearEmbeddedBrowserSitePermissions",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ClearEmbeddedBrowserSitePermissions"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 558
+    },
+    {
+      "name": "connectRemote",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 3,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ConnectRemote"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 318
+    },
+    {
+      "name": "createTempTextAttachment",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "CreateTempTextAttachment"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 418
+    },
+    {
+      "name": "disposeRemoteSession",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "DisposeRemoteSession"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 362
+    },
+    {
+      "name": "downloadUpdate",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "DownloadUpdate"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1009
+    },
+    {
+      "name": "ensureMicrophoneAccess",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "MicrophoneAccess"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 397
+    },
+    {
+      "name": "executeDesktopCommand",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ExecuteDesktopCommand"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1080
+    },
+    {
+      "name": "executePreinstalledToolsCommand",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ExecutePreinstalledToolsCommand"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 300
+    },
+    {
+      "name": "exportLogs",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ExportLogs"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 912
+    },
+    {
+      "name": "getApplicationIcon",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "GetApplicationIcon"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1070
+    },
+    {
+      "name": "getAutoUpdatePreferences",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetAutoUpdatePreferences"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1015
+    },
+    {
+      "name": "getChromeExtensionBridgeStatus",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetChromeExtensionBridgeStatus"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 961
+    },
+    {
+      "name": "getCloseToTrayCapability",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetCloseToTrayCapability"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 505
+    },
+    {
+      "name": "getDesktopSessionActivity",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetDesktopSessionActivity"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1019
+    },
+    {
+      "name": "getDesktopWindowChromeState",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetDesktopWindowChromeState"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 738
+    },
+    {
+      "name": "getDesktopZoomLevel",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetDesktopZoomLevel"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 762
+    },
+    {
+      "name": "getDeviceId",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetDeviceId"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1097
+    },
+    {
+      "name": "getEmbeddedBrowserSitePermissions",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetEmbeddedBrowserSitePermissions"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 550
+    },
+    {
+      "name": "getFileApplications",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "GetFileApplications"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1066
+    },
+    {
+      "name": "getInstalledEditors",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetInstalledEditors"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1064
+    },
+    {
+      "name": "getPathForFile",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 411
+    },
+    {
+      "name": "getPreinstalledToolsState",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetPreinstalledToolsState"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 306
+    },
+    {
+      "name": "getRendererActionTraceConfig",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetRendererActionTraceConfig"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 882
+    },
+    {
+      "name": "getSystemLanguageTag",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetSystemLanguageTag"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1091
+    },
+    {
+      "name": "getSystemLocale",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetSystemLocale"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1089
+    },
+    {
+      "name": "getUpdateState",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetUpdateState"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1006
+    },
+    {
+      "name": "getWebRemoteControlStatus",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetWebRemoteControlStatus"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 353
+    },
+    {
+      "name": "getWindowControlsOverlayMetrics",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 750
+    },
+    {
+      "name": "getWitCodeStdioTapDevState",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "GetWitCodeStdioTapDevState"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 986
+    },
+    {
+      "name": "importChromeBrowserData",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ImportChromeBrowserData"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 955
+    },
+    {
+      "name": "isDockerAvailable",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "IsDockerAvailable"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 364
+    },
+    {
+      "name": "listDockerContainers",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ListDockerContainers"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 366
+    },
+    {
+      "name": "listSSHConfigAliases",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ListSSHConfigAliases"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 367
+    },
+    {
+      "name": "listWSLDistros",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ListWSLDistros"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 365
+    },
+    {
+      "name": "loadMcpFromUserDirectory",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "LoadMcpFromUserDirectory"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 369
+    },
+    {
+      "name": "log",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 2,
+      "requiredParameterCount": 2,
+      "platformChannelKeys": [
+        "Log"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 376
+    },
+    {
+      "name": "materializeWorkflowArtifactFile",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "MaterializeWorkflowArtifactFile"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 421
+    },
+    {
+      "name": "migrateLegacyCommonMcp",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "MigrateLegacyCommonMcp"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 373
+    },
+    {
+      "name": "notifyRendererReady",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "RendererReady"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 858
+    },
+    {
+      "name": "notifyWebRemoteControlAuthStateChanged",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WebRemoteControlAuthStateChanged"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 830
+    },
+    {
+      "name": "onAppControlNavigationMessage",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 796
+    },
+    {
+      "name": "onApplicationLocaleChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ApplicationLocaleChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 995
+    },
+    {
+      "name": "onBrowserViewCloseTab",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewCloseTab"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 665
+    },
+    {
+      "name": "onBrowserViewDownloadStarted",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewDownloadStarted"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 566
+    },
+    {
+      "name": "onBrowserViewOperation",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewOperation"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 601
+    },
+    {
+      "name": "onBrowserViewReady",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewReady"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 576
+    },
+    {
+      "name": "onBrowserViewRestore",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewRestore"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 681
+    },
+    {
+      "name": "onBrowserViewScreenshotSurfacePrepare",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewScreenshotSurfacePrepare"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 617
+    },
+    {
+      "name": "onBrowserViewScreenshotSurfaceRelease",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewScreenshotSurfaceRelease"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 626
+    },
+    {
+      "name": "onBrowserViewSuspend",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewSuspend"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 673
+    },
+    {
+      "name": "onBrowserViewViewportChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewViewportChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 609
+    },
+    {
+      "name": "onBrowserViewVisibility",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserViewVisibility"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 638
+    },
+    {
+      "name": "onChromeExtensionBridgeStatusChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ChromeExtensionBridgeStatusChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 965
+    },
+    {
+      "name": "onCloseActiveContextRequest",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "CloseActiveContextRequest"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 522
+    },
+    {
+      "name": "onDesktopWindowChromeStateChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "DesktopWindowChromeStateChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 741
+    },
+    {
+      "name": "onDesktopZoomLevelChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "DesktopZoomLevelChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 770
+    },
+    {
+      "name": "onEmbeddedBrowserPermissionPrompt",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "EmbeddedBrowserPermissionPrompt"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 534
+    },
+    {
+      "name": "onExtensionNotificationClick",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ExtensionNotificationClick"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 783
+    },
+    {
+      "name": "onFocusTab",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "FocusTab"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 510
+    },
+    {
+      "name": "onNewTab",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "NewTab"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 516
+    },
+    {
+      "name": "onNewTask",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "NewTask"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 690
+    },
+    {
+      "name": "onOAuthCallback",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OAuthCallback",
+        "OAuthCallbackHandled"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener",
+        "send"
+      ],
+      "line": 836
+    },
+    {
+      "name": "onOpenAttachmentPaths",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 713
+    },
+    {
+      "name": "onOpenBrowserUrl",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenBrowserUrl"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 528
+    },
+    {
+      "name": "onOpenFeedbackDialog",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenFeedbackDialog"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 721
+    },
+    {
+      "name": "onOpenTicketsPanel",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenTicketsPanel"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 726
+    },
+    {
+      "name": "onOpenWorkspace",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenWorkspace"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 696
+    },
+    {
+      "name": "onOpenWorkspacePath",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 702
+    },
+    {
+      "name": "onPaymentCallback",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "PaymentCallback"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 844
+    },
+    {
+      "name": "onPostUpdateReleaseNotes",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 1044
+    },
+    {
+      "name": "onPreinstalledToolsState",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "PreinstalledToolsState"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 310
+    },
+    {
+      "name": "onRemoteConnectionLog",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "RemoteConnectionLog"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 424
+    },
+    {
+      "name": "onRemoteSessionClosed",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "RemoteSessionClosed"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 431
+    },
+    {
+      "name": "onRemoteSessionReconnected",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "RemoteSessionReconnected"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 438
+    },
+    {
+      "name": "onRendererActionTraceConfigChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "RendererActionTraceConfigChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 885
+    },
+    {
+      "name": "onSettingsChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SettingsChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 989
+    },
+    {
+      "name": "onShareImport",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 849
+    },
+    {
+      "name": "onTaskNotificationClick",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "TaskNotificationClick"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 791
+    },
+    {
+      "name": "onUpdateCheckResult",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "UpdateCheckResult"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 1001
+    },
+    {
+      "name": "onUpdateReady",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 1031
+    },
+    {
+      "name": "onUpdateStateChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [],
+      "line": 1021
+    },
+    {
+      "name": "onWebRemoteControlReconnectWorkspace",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WebRemoteControlReconnectWorkspace"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 452
+    },
+    {
+      "name": "onWebRemoteControlRendererAction",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WebRemoteControlRendererAction"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 475
+    },
+    {
+      "name": "onWebRemoteControlStatusChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WebRemoteControlStatusChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 354
+    },
+    {
+      "name": "onWindowControlsOverlayChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WindowControlsOverlayChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 753
+    },
+    {
+      "name": "onWindowFullscreenChanged",
+      "kind": "event",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "WindowFullscreenChanged"
+      ],
+      "ipcRendererCalls": [
+        "on",
+        "removeListener"
+      ],
+      "line": 732
+    },
+    {
+      "name": "openBrowserExtensionsPage",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenBrowserExtensionsPage"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 981
+    },
+    {
+      "name": "openChromeExtensionDirectory",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "OpenChromeExtensionDirectory"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 977
+    },
+    {
+      "name": "openCuaPermissionOnboarding",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "OpenCuaPermissionOnboarding"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 817
+    },
+    {
+      "name": "openExternal",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenExternal"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 808
+    },
+    {
+      "name": "openExternalFile",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenExternalFile"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 815
+    },
+    {
+      "name": "openFileWithApplication",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 2,
+      "requiredParameterCount": 2,
+      "platformChannelKeys": [
+        "OpenFileWithApplication"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1068
+    },
+    {
+      "name": "openInEditor",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 3,
+      "requiredParameterCount": 2,
+      "platformChannelKeys": [
+        "OpenInEditor"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1073
+    },
+    {
+      "name": "openInFileManager",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenInFileManager"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 813
+    },
+    {
+      "name": "openMicrophoneSettings",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OpenMicrophoneSettings"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 403
+    },
+    {
+      "name": "openUpdateStatusWindow",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "OpenUpdateStatusWindow"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1013
+    },
+    {
+      "name": "prepareCuaHelperPermissionDrag",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "PrepareCuaHelperPermissionDrag"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 825
+    },
+    {
+      "name": "printPageToPdf",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "PrintToPdf"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 394
+    },
+    {
+      "name": "quitAndInstallUpdate",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "QuitAndInstallUpdate"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1062
+    },
+    {
+      "name": "registerOAuthState",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "OAuthRegisterState"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 833
+    },
+    {
+      "name": "reportArmsCustomEvent",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ReportArmsCustomEvent"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 875
+    },
+    {
+      "name": "reportLocalTtftBatch",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ReportLocalTtftBatch"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 894
+    },
+    {
+      "name": "reportRendererActionTraceBatch",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ReportRendererActionTraceBatch"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 896
+    },
+    {
+      "name": "reportRendererHeapSample",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ReportRendererHeapSample"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 902
+    },
+    {
+      "name": "reportTelemetryEvent",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ReportTelemetryEvent"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 863
+    },
+    {
+      "name": "requestSourceSettingsAttachment",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "RequestSourceSettingsAttachment"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 333
+    },
+    {
+      "name": "resetEmbeddedBrowserSitePermission",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ResetEmbeddedBrowserSitePermission"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 561
+    },
+    {
+      "name": "resetMicrophoneAccess",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "ResetMicrophoneAccess"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 400
+    },
+    {
+      "name": "resolveBrowserPreviewSource",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "BrowserPreviewSourceUrl"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 922
+    },
+    {
+      "name": "resolveEmbeddedBrowserPermissionPrompt",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "EmbeddedBrowserPermissionResolve"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 544
+    },
+    {
+      "name": "saveFile",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SaveFile"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 391
+    },
+    {
+      "name": "saveMcpToUserDirectory",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SaveMcpToUserDirectory"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 371
+    },
+    {
+      "name": "selectDirectories",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "SelectDirectories"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 384
+    },
+    {
+      "name": "selectDirectory",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "SelectDirectory"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 379
+    },
+    {
+      "name": "selectFile",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "SelectFile"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 387
+    },
+    {
+      "name": "selectFiles",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "SelectFiles"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 389
+    },
+    {
+      "name": "sendAppControlNavigation",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 804
+    },
+    {
+      "name": "setApplicationLocale",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetApplicationLocale"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1083
+    },
+    {
+      "name": "setAutoDownloadAndInstallUpdates",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetAutoDownloadAndInstallUpdates"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1017
+    },
+    {
+      "name": "setEmbeddedBrowserSitePermission",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetEmbeddedBrowserSitePermission"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 553
+    },
+    {
+      "name": "setReplyLanguage",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetReplyLanguage"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1086
+    },
+    {
+      "name": "setShortcutRecordingActive",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetShortcutRecordingActive"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 507
+    },
+    {
+      "name": "setTitleBarTheme",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SetTitleBarTheme"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1094
+    },
+    {
+      "name": "showExtensionNotification",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ShowExtensionNotification"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 907
+    },
+    {
+      "name": "showTaskNotification",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "ShowTaskNotification"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 905
+    },
+    {
+      "name": "skipUpdateVersion",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SkipUpdateVersion"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 1059
+    },
+    {
+      "name": "startCuaHelperPermissionDrag",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "StartCuaHelperPermissionDrag"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 828
+    },
+    {
+      "name": "startWebRemoteControl",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "StartWebRemoteControl"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 349
+    },
+    {
+      "name": "stopWebRemoteControl",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "platformChannelKeys": [
+        "StopWebRemoteControl"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 351
+    },
+    {
+      "name": "syncActiveTaskSession",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncActiveTaskSession"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 499
+    },
+    {
+      "name": "syncAppSettings",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncAppSettings"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 502
+    },
+    {
+      "name": "syncTelemetryContext",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncTelemetryContext"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 860
+    },
+    {
+      "name": "syncWebRemoteControlWorkspaces",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncWebRemoteControlWorkspaces"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 450
+    },
+    {
+      "name": "syncWindowTabs",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncWindowTabs"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 448
+    },
+    {
+      "name": "syncWindowUnreadCount",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "SyncWindowUnreadCount"
+      ],
+      "ipcRendererCalls": [
+        "send"
+      ],
+      "line": 497
+    },
+    {
+      "name": "updateDataBaseDir",
+      "kind": "method",
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "platformChannelKeys": [
+        "UpdateDataBaseDir"
+      ],
+      "ipcRendererCalls": [
+        "invoke"
+      ],
+      "line": 381
+    }
+  ],
+  "otherExposures": [
+    {
+      "globalName": "__WITCODE_DEVICE_ID__",
+      "kind": "parseDeviceIdFromArgs()",
+      "api": null
+    },
+    {
+      "globalName": "__witcodeFinalArmsCustomEventsE2E",
+      "kind": "object",
+      "api": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "demo-plugin",
+  "version": "1.0.0",
+  "description": "WitCode extension supervisor demo plugin",
+  "extension": {
+    "engines": { "witcode": "^1.4.0" },
+    "main": "./extension.js",
+    "activationEvents": ["onAvailable"],
+    "grants": ["sessions.read", "notifications"],
+    "protocols": { "sessions": 1, "rows": 4 },
+    "contributes": {
+      "commands": [
+        { "id": "echo", "title": "Echo" },
+        { "id": "pid", "title": "Process id" },
+        { "id": "bump", "title": "Bump status" },
+        { "id": "crash", "title": "Crash extension host" },
+        { "id": "hang", "title": "Block the event loop" },
+        { "id": "never", "title": "Never resolve" },
+        { "id": "call-host", "title": "Call host capability" },
+        { "id": "notify", "title": "Show notification" },
+        { "id": "list-sessions", "title": "List sessions" },
+        { "id": "open-view", "title": "Open view through capability" },
+        { "id": "notify-view", "title": "Notify view resource" },
+        { "id": "subscribe-context", "title": "Subscribe context events" },
+        { "id": "unsubscribe-context", "title": "Unsubscribe context events" },
+        { "id": "last-events", "title": "Last subscription events" },
+        { "id": "bad-slot", "title": "Update an undeclared slot item" },
+        { "id": "exit", "title": "Call process.exit" },
+        { "id": "hang-deactivate", "title": "Block deactivate to test force kill" }
+      ],
+      "views": [
+        { "id": "panel", "title": "Demo Panel", "icon": "layout", "scope": "app" }
+      ]
+    }
+  },
+  "slots": {
+    "composer.status": [
+      { "id": "status", "target": { "command": "bump" }, "title": "Demo status" }
+    ],
+    "sidePane.launcher": [
+      { "id": "open-panel", "target": { "view": "panel" }, "title": "Demo Panel" }
+    ]
+  }
+}

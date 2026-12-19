@@ -1,0 +1,14 @@
+[package]
+name = "witcode-remote-host"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure Rust host-side RemoteSessionManager for WitCode remote connection sessions: connect/cancel/bind/dispose, source settings attachment, sanitized logs and session close/reconnect events"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+witcode-remote = { path = "../witcode-remote" }

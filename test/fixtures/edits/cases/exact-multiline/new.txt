@@ -1,0 +1,4 @@
+        Self {
+            name: String::from("custom"),
+            retries: 5,
+        }

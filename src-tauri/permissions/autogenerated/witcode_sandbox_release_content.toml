@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-witcode-sandbox-release-content"
+description = "Enables the witcode_sandbox_release_content command without any pre-configured scope."
+commands.allow = ["witcode_sandbox_release_content"]
+
+[[permission]]
+identifier = "deny-witcode-sandbox-release-content"
+description = "Denies the witcode_sandbox_release_content command without any pre-configured scope."
+commands.deny = ["witcode_sandbox_release_content"]

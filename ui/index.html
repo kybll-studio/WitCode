@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#161616" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Bugfix: Chrome dev 下可能不发 favicon 网络请求；内嵌小尺寸 App 图标，避免标签页回退到默认图标。 -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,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"
+      sizes="32x32"
+    />
+    <title>WitCode</title>
+    <script>
+      (() => {
+        // Bugfix: Web 远控跨 workspace 跳转时，JS bundle 还没执行前就会先渲染启动壳。
+        // 这里提前按本地主题偏好决定首屏底色，避免 dark 用户在这一帧看到白底闪烁。
+        const STORAGE_KEY = "witcode-theme";
+        const DEFAULT_THEME = "zai-dark";
+        const BROWSER_THEME_COLORS = {
+          dark: "#161616",
+          light: "#f8f8f8",
+        };
+        const BOOTSTRAP_SNAPSHOT_KEY = "witcode:web-remote-control:bootstrap-shell";
+
+        const normalizeResolvedTheme = (theme) => {
+          if (theme === "dark") return "dark";
+          if (theme === "light") return "light";
+          if (theme === "zai-dark") return "dark";
+          if (theme === "zai-light") return "light";
+          return theme;
+        };
+
+        const syncBrowserThemeSurface = (theme) => {
+          document.documentElement.setAttribute("data-witcode-browser-theme-surface", theme);
+          document.documentElement.style.colorScheme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", BROWSER_THEME_COLORS[theme]);
+          document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
+        };
+
+        try {
+          let bootstrapTheme = null;
+          const bootstrapSnapshotRaw = window.sessionStorage.getItem(BOOTSTRAP_SNAPSHOT_KEY);
+          if (bootstrapSnapshotRaw) {
+            window.sessionStorage.removeItem(BOOTSTRAP_SNAPSHOT_KEY);
+            try {
+              const snapshot = JSON.parse(bootstrapSnapshotRaw);
+              if (snapshot && typeof snapshot === "object") {
+                const normalizedTheme = snapshot.theme === "dark" ? "dark" : "light";
+                bootstrapTheme = normalizedTheme;
+                document.documentElement.style.setProperty(
+                  "--witcode-bootstrap-bg",
+                  typeof snapshot.background === "string"
+                    ? snapshot.background
+                    : normalizedTheme === "dark"
+                      ? "#0f172a"
+                      : "#f8fafc",
+                );
+                document.documentElement.style.setProperty(
+                  "--witcode-bootstrap-fg",
+                  typeof snapshot.foreground === "string"
+                    ? snapshot.foreground
+                    : normalizedTheme === "dark"
+                      ? "#e2e8f0"
+                      : "#334155",
+                );
+                if (typeof snapshot.border === "string") {
+                  document.documentElement.style.setProperty(
+                    "--witcode-bootstrap-border",
+                    snapshot.border,
+                  );
+                }
+                if (typeof snapshot.card === "string") {
+                  document.documentElement.style.setProperty(
+                    "--witcode-bootstrap-card",
+                    snapshot.card,
+                  );
+                }
+              }
+            } catch {
+              // ignore invalid snapshot
+            }
+          }
+
+          const saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
+          const resolved =
+            saved === "system"
+              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : normalizeResolvedTheme(saved);
+          const fallbackTheme = resolved === "dark" ? "dark" : "light";
+          const finalTheme = bootstrapTheme ?? fallbackTheme;
+          document.documentElement.setAttribute("data-witcode-bootstrap-theme", finalTheme);
+          syncBrowserThemeSurface(finalTheme);
+          if (finalTheme === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch {
+          document.documentElement.setAttribute("data-witcode-bootstrap-theme", "dark");
+          syncBrowserThemeSurface("dark");
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: var(--witcode-bootstrap-bg, var(--color-background, #0f172a));
+        color: var(--witcode-bootstrap-fg, var(--color-foreground, #e2e8f0));
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      html[data-witcode-bootstrap-theme="light"] body {
+        background: var(--witcode-bootstrap-bg, var(--color-background, #f8fafc));
+        color: var(--witcode-bootstrap-fg, var(--color-foreground, #334155));
+      }
+
+      html[data-witcode-browser-theme-surface],
+      html[data-witcode-browser-theme-surface] body,
+      html[data-witcode-browser-theme-surface] #root {
+        /* 修复原因：共享 UI 样式为 Electron vibrancy 强制透明根背景；浏览器入口必须用语义背景
+           覆盖该桌面专属行为，否则浏览器工具栏、overscroll 和页面画布会回退为系统白色。 */
+        background: var(--color-background, var(--witcode-bootstrap-bg, #161616)) !important;
+      }
+
+      html[data-witcode-browser-theme-surface="light"],
+      html[data-witcode-browser-theme-surface="light"] body,
+      html[data-witcode-browser-theme-surface="light"] #root {
+        background: var(--color-background, var(--witcode-bootstrap-bg, #f8f8f8)) !important;
+      }
+
+      .witcode-boot-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        /* Bugfix: UI 全局样式会把 body/#root 置为透明，预渲染壳必须自己承接主题背景，否则深色主题会露出浏览器白底。 */
+        background: var(--witcode-bootstrap-bg, var(--color-background, #0f172a));
+        color: var(--witcode-bootstrap-fg, var(--color-foreground, #e2e8f0));
+      }
+
+      html[data-witcode-bootstrap-theme="light"] .witcode-boot-loading {
+        background: var(--witcode-bootstrap-bg, var(--color-background, #f8fafc));
+        color: var(--witcode-bootstrap-fg, var(--color-foreground, #334155));
+      }
+
+      .witcode-boot-loading__logo-shell {
+        position: relative;
+        display: flex;
+        width: 96px;
+        height: 96px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #000000 0%, #151718 100%);
+        box-shadow:
+          0 20px 25px -5px rgb(0 0 0 / 0.2),
+          0 8px 10px -6px rgb(0 0 0 / 0.2);
+      }
+
+      .witcode-boot-loading__logo-shell::before {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+        /* 修复原因：启动 logo 壳是固定深色底，边框不能跟随浅色主题 token，否则首屏边框过重。 */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: inherit;
+      }
+
+      .witcode-boot-loading__logo {
+        width: 68px;
+        height: auto;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Bugfix: 远程控制跨 workspace 时会整页跳转；在 JS 入口执行前先给出 loading 壳，避免出现白屏空档。 -->
+      <div
+        class="witcode-boot-loading"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        aria-label="Loading..."
+      >
+        <div class="witcode-boot-loading__logo-shell">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="256"
+            height="256"
+            fill="none"
+            viewBox="0 0 256 256"
+            class="witcode-boot-loading__logo"
+            aria-hidden="true"
+          >
+            <path
+              d="M60 70 L92 186 L128 82 L164 186 L196 70"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="32"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <animate
+                attributeName="opacity"
+                dur="1.5s"
+                repeatCount="indefinite"
+                values="1;0.3;1"
+              />
+            </path>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/shell/main.tsx"></script>
+  </body>
+</html>

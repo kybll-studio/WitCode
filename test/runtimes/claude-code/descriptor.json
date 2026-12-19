@@ -1,0 +1,50 @@
+{
+  "id": "claude-code",
+  "display_name": "Claude Code",
+  "tags": ["external", "cli", "anthropic"],
+  "detect": {
+    "process_names": ["claude", "claude-code"],
+    "env_hint": "CLAUDE_CODE_ENTRYPOINT"
+  },
+  "launch": {
+    "argv": ["claude"],
+    "cwd": "workspace"
+  },
+  "resume": {
+    "kind": "id",
+    "argv_template": ["claude", "--resume", "{session_ref}"]
+  },
+  "state_sources": ["hook", "osc", "screen", "process"],
+  "screen_manifest": {
+    "version": "1",
+    "rules": [
+      {
+        "id": "visible-approval",
+        "pattern": "(?m)(Do you want to proceed\\?|Allow this (tool|command)\\?)",
+        "status": "blocked"
+      },
+      {
+        "id": "busy-spinner",
+        "pattern": "(?m)^\\s*(?:[\\u2800-\\u28ff]|Thinking|Working|Running)\\b",
+        "status": "working"
+      },
+      {
+        "id": "prompt-idle",
+        "pattern": "(?m)^\\s*>\\s*$",
+        "status": "idle"
+      }
+    ],
+    "signature": "witcode/claude-code/screen/v1"
+  },
+  "transcript": {
+    "adapter_id": "claude-code-jsonl",
+    "format": "jsonl",
+    "locate": "session_path"
+  },
+  "capabilities": {
+    "can_prompt": true,
+    "can_approve": true,
+    "can_resume": true,
+    "can_stream_transcript": true
+  }
+}

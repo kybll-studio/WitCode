@@ -1,0 +1,23 @@
+{
+  "name": "unknown-keys",
+  "version": "0.1.0",
+  "description": "Minimal valid plugin carrying unknown keys at three levels.",
+  "x-top-level": {
+    "preserve": ["alpha", 1, true]
+  },
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "activationEvents": ["onStartup"],
+    "x-extension-unknown": {
+      "preserve": true
+    },
+    "contributes": {
+      "tools": [],
+      "ui_slots": [],
+      "hooks": [],
+      "x-contributes-unknown": {
+        "keep": "me"
+      }
+    }
+  }
+}

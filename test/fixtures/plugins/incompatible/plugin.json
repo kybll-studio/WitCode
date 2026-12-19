@@ -1,0 +1,9 @@
+{
+  "name": "incompatible",
+  "version": "0.1.0",
+  "description": "Requires a future major host version.",
+  "extension": {
+    "engines": { "witcode": "^9.0.0" },
+    "activationEvents": ["onStartup"]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "sourceFile": "config/provider/witcode-builtin.json",
+  "sourceSha256": "dbceb694b2059937dc558e94e6e1cefb76d7e19e248e710e794854cd8b4ece55",
+  "sourceBytes": 304989,
+  "witcodeConfig": {
+    "schemaVersion": 1,
+    "revision": 53
+  },
+  "counts": {
+    "templateRules": 37,
+    "accountProviderRules": 10,
+    "providerRules": 10,
+    "totalRules": 659
+  },
+  "providerRuleGroups": {
+    "templateRules": 37,
+    "providerRules": 10
+  },
+  "modelRuleGroups": {
+    "modelRules": 88,
+    "modelApiRules": 78,
+    "providerSiteRules": 59,
+    "templateModelRules": 351,
+    "builtinProviderModelRules": 36
+  },
+  "nonArrayModelRuleGroups": [],
+  "templateIds": [
+    "anthropic",
+    "bigmodel-api",
+    "bigmodel-standard-api",
+    "deepseek",
+    "google",
+    "kimi-code-cn",
+    "kimi-code-intl",
+    "minimax",
+    "minimax-m-plan-cn",
+    "moonshot-kimi",
+    "openai",
+    "opencode-go-chat",
+    "opencode-go-google",
+    "opencode-go-messages",
+    "opencode-go-responses",
+    "opencode-zen-chat",
+    "opencode-zen-google",
+    "opencode-zen-messages",
+    "opencode-zen-responses",
+    "openrouter",
+    "qwen-alibaba-model-studio-cn",
+    "qwen-alibaba-model-studio-intl",
+    "qwen-coding-plan-cn",
+    "qwen-token-plan-team-cn",
+    "siliconflow-cn",
+    "stepfun",
+    "stepfun-step-plan",
+    "tencent-tokenhub-cn",
+    "tencent-tokenhub-intl",
+    "volcengine-agent-plan",
+    "volcengine-ark",
+    "volcengine-coding-plan",
+    "xai",
+    "xiaomi-mimo",
+    "xiaomi-mimo-token-plan",
+    "zai-api",
+    "zai-standard-api"
+  ],
+  "accountProviderIds": [
+    "account:bigmodel-highspeed-card",
+    "account:bigmodel-individual-coding-plan",
+    "account:bigmodel-offpeak-idle-plan",
+    "account:bigmodel-start-plan",
+    "account:bigmodel-team-coding-plan",
+    "account:zai-highspeed-card",
+    "account:zai-individual-coding-plan",
+    "account:zai-offpeak-idle-plan",
+    "account:zai-start-plan",
+    "account:zai-team-coding-plan"
+  ]
+}

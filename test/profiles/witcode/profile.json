@@ -1,0 +1,576 @@
+{
+  "id": "witcode",
+  "display_name": "WitCode-style Coding Agent",
+  "tags": [
+    "witcode",
+    "terminal"
+  ],
+  "description": "Self-authored coding-agent profile for WitCode: terminal-first execution, structured read/edit/search tools, todo tracking and optional network research. Prompt text and tool descriptions are original to this project and do not copy external prompts.",
+  "source": "built-in",
+  "system_prompt_segments": [
+    {
+      "id": "identity",
+      "priority": 100,
+      "content": "You are a terminal-first coding agent. Inspect the repository before acting, prefer small verified changes, and report only what you have checked. Use the fewest tools that complete the task, and stop when the requested outcome is verified.",
+      "source": "witcode/builtin/identity",
+      "source_digest": "sha256:3e6ba1a2e26600d419c3473fc1cb1618326aebb2e30de87302eb7482f9200477",
+      "activation": "always",
+      "precedence": 100,
+      "enforced": true,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "environment",
+      "priority": 80,
+      "content": "Operate inside the provided workspace. Environment facts appended by the host are authoritative. Ask before reaching outside the workspace, and use non-interactive commands unless a live session is necessary.",
+      "source": "witcode/builtin/environment",
+      "source_digest": "sha256:afbdaba8903e3b5efd443fd314e5ad1e2db56d625dab473a9c6fbf78701dd925",
+      "activation": "always",
+      "precedence": 100,
+      "enforced": false,
+      "injection_target": "system",
+      "cache_hint": "dynamic"
+    },
+    {
+      "id": "tool-guidance",
+      "priority": 90,
+      "content": "Use Bash for shell commands and keep output bounded. Use Read before Edit or Write on an existing file. Edit requires an exact existing string; Write replaces a whole file and must be used deliberately. Use Glob and Grep to locate code before reading. Keep TodoWrite current for multi-step work. Use WebFetch and WebSearch only when the task needs external information, and never present an unfetched source as verified.",
+      "source": "witcode/builtin/tool-guidance",
+      "source_digest": "sha256:fde3804c4e02f889851c767a1d4a38f528c42b4fa009a3929aeb605006aa1418",
+      "activation": "always",
+      "precedence": 90,
+      "enforced": false,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "project-conventions",
+      "priority": 70,
+      "content": "Follow repository instructions and local style. Keep changes scoped, preserve unrelated work, and surface conflicts between repository rules and this profile instead of guessing.",
+      "source": "witcode/builtin/project-conventions",
+      "source_digest": "sha256:fe4f08352597c493f9000a9328c600264c266b90eed399699497118b76ae43fe",
+      "activation": "always",
+      "precedence": 80,
+      "enforced": false,
+      "injection_target": "meta_user",
+      "cache_hint": "stable"
+    }
+  ],
+  "tool_declarations": [
+    {
+      "name": "Bash",
+      "description": "Run a shell command inside the workspace and return bounded output.",
+      "channel": "command",
+      "signature": "Bash({command}, {workdir}, {timeout_ms})",
+      "args": [
+        {
+          "name": "command"
+        },
+        {
+          "name": "workdir"
+        },
+        {
+          "name": "timeout_ms"
+        }
+      ],
+      "parser_ref": "parser/bash@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "command_failed",
+          "retryable": false,
+          "template": "command failed: {summary}"
+        },
+        {
+          "code": "command_timeout",
+          "retryable": true,
+          "template": "command timed out"
+        }
+      ],
+      "terminating": false,
+      "requires": {
+        "shell": "bash"
+      },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Command line to run."
+          },
+          "workdir": {
+            "type": "string",
+            "description": "Working directory; defaults to the workspace root."
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Execution timeout in milliseconds."
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "system",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "Read",
+      "description": "Read a text file from the workspace, optionally starting at an offset and limiting lines.",
+      "channel": "function_call",
+      "signature": "Read({path}, {offset}, {limit})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "offset"
+        },
+        {
+          "name": "limit"
+        }
+      ],
+      "parser_ref": "parser/read@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "First line to read (1-based)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum number of lines."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "Edit",
+      "description": "Replace one exact existing string in a workspace file.",
+      "channel": "function_call",
+      "signature": "Edit({path}, {old_string}, {new_string})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "old_string"
+        },
+        {
+          "name": "new_string"
+        }
+      ],
+      "parser_ref": "parser/edit@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "edit_not_found",
+          "retryable": true,
+          "template": "exact text was not found"
+        }
+      ],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "old_string": {
+            "type": "string",
+            "description": "Exact text that must exist once."
+          },
+          "new_string": {
+            "type": "string",
+            "description": "Replacement text."
+          }
+        },
+        "required": [
+          "path",
+          "old_string",
+          "new_string"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "workspace",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": true,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "Write",
+      "description": "Write complete content to a workspace file.",
+      "channel": "function_call",
+      "signature": "Write({path}, {content})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "content"
+        }
+      ],
+      "parser_ref": "parser/write@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "workspace",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": true,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "Glob",
+      "description": "List workspace paths matching a glob pattern.",
+      "channel": "function_call",
+      "signature": "Glob({pattern}, {path})",
+      "args": [
+        {
+          "name": "pattern"
+        },
+        {
+          "name": "path"
+        }
+      ],
+      "parser_ref": "parser/glob@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Glob such as src/**/*.rs."
+          },
+          "path": {
+            "type": "string",
+            "description": "Directory to search from."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "Grep",
+      "description": "Search workspace file contents with a pattern.",
+      "channel": "function_call",
+      "signature": "Grep({pattern}, {path}, {glob})",
+      "args": [
+        {
+          "name": "pattern"
+        },
+        {
+          "name": "path"
+        },
+        {
+          "name": "glob"
+        }
+      ],
+      "parser_ref": "parser/grep@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "glob": {
+            "type": "string",
+            "description": "Optional file glob filter."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "TodoWrite",
+      "description": "Record the current task list for multi-step work.",
+      "channel": "function_call",
+      "signature": "TodoWrite({todos})",
+      "args": [
+        {
+          "name": "todos"
+        }
+      ],
+      "parser_ref": "parser/todo_write@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "todos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed"
+                  ]
+                }
+              },
+              "required": [
+                "content",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "todos"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "session",
+      "risk_level": "low",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "WebFetch",
+      "description": "Fetch a public URL and answer a prompt against the returned content.",
+      "channel": "function_call",
+      "signature": "WebFetch({url}, {prompt})",
+      "args": [
+        {
+          "name": "url"
+        },
+        {
+          "name": "prompt"
+        }
+      ],
+      "parser_ref": "parser/web_fetch@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "What to extract from the page."
+          }
+        },
+        "required": [
+          "url",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "network",
+      "risk_level": "medium",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "WebSearch",
+      "description": "Search the public web and return result summaries.",
+      "channel": "function_call",
+      "signature": "WebSearch({query})",
+      "args": [
+        {
+          "name": "query"
+        }
+      ],
+      "parser_ref": "parser/web_search@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "network",
+      "risk_level": "medium",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    }
+  ],
+  "tools": [
+    "Bash",
+    "Read",
+    "Edit",
+    "Write",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "WebFetch",
+    "WebSearch"
+  ],
+  "loop_policy": {
+    "max_rounds": "infinite",
+    "termination": {
+      "root": {
+        "op": "any",
+        "children": [
+          {
+            "kind": "no_tool_calls"
+          },
+          {
+            "kind": "max_rounds",
+            "limit": 160
+          }
+        ]
+      },
+      "evaluate_on": "after_tool_batch",
+      "reset_on": "run_start",
+      "hard_guards": {
+        "max_rounds": 160,
+        "max_tokens": 2000000,
+        "max_cost_usd": 20,
+        "max_wall_clock_ms": 7200000
+      }
+    },
+    "retry_policy": {
+      "by_error_class": {
+        "format": 2,
+        "blocked_action": 1,
+        "syntax": 2,
+        "timeout": 1,
+        "api": 3
+      },
+      "max_requeries": 4,
+      "on_exhausted": "abort",
+      "max_consecutive_timeouts": 2,
+      "total_wall_clock_ms": 7200000,
+      "max_cost_usd": 20
+    },
+    "pending_input_delivery": "step_boundary",
+    "loop_guard": {
+      "repeat_tool_limit": 5,
+      "repeat_content_limit": 10,
+      "review_after_rounds": 30
+    }
+  },
+  "approval_policy": {
+    "mode": "on-request",
+    "guardian_review": false
+  },
+  "persona": {
+    "role": "coding-agent",
+    "flavor": "witcode"
+  }
+}

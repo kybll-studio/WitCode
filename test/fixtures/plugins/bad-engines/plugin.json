@@ -1,0 +1,9 @@
+{
+  "name": "bad-engines",
+  "version": "0.1.0",
+  "description": "engines.witcode is not a semver range.",
+  "extension": {
+    "engines": { "witcode": "not-a-range" },
+    "activationEvents": ["onStartup"]
+  }
+}

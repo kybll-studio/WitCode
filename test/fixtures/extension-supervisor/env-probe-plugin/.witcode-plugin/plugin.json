@@ -1,0 +1,16 @@
+{
+  "name": "env-probe-plugin",
+  "version": "1.0.0",
+  "description": "WitCode extension host network environment probe",
+  "extension": {
+    "engines": { "witcode": "^1.4.0" },
+    "main": "./extension.js",
+    "activationEvents": ["onAvailable"],
+    "contributes": {
+      "commands": [
+        { "id": "pid", "title": "Process id" },
+        { "id": "proxy-env", "title": "Report proxy environment" }
+      ]
+    }
+  }
+}

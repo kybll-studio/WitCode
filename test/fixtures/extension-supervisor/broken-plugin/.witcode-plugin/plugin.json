@@ -1,0 +1,13 @@
+{
+  "name": "broken-plugin",
+  "version": "1.0.0",
+  "description": "Plugin whose activate() throws (used to test failed activation state)",
+  "extension": {
+    "engines": { "witcode": "^1.4.0" },
+    "main": "./extension.js",
+    "activationEvents": ["onAvailable"],
+    "contributes": {
+      "commands": [{ "id": "ping", "title": "Ping" }]
+    }
+  }
+}

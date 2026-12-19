@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-witcode-sandbox-register-content"
+description = "Enables the witcode_sandbox_register_content command without any pre-configured scope."
+commands.allow = ["witcode_sandbox_register_content"]
+
+[[permission]]
+identifier = "deny-witcode-sandbox-register-content"
+description = "Denies the witcode_sandbox_register_content command without any pre-configured scope."
+commands.deny = ["witcode_sandbox_register_content"]

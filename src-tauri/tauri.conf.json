@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "WitCode",
+  "version": "1.0.0",
+  "identifier": "com.witcode.desktop",
+  "build": {
+    "beforeDevCommand": "npm --prefix ui run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm --prefix ui run build",
+    "frontendDist": "../ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "WitCode",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: http://asset.localhost witcode-media: http://witcode-media.localhost; font-src 'self' data:; connect-src ipc: http://ipc.localhost; media-src 'self' witcode-media: http://witcode-media.localhost; frame-src http://witcode-sandbox.localhost witcode-sandbox://localhost",
+      "devCsp": "default-src 'self' http://localhost:5173; script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:5173; style-src 'self' 'unsafe-inline' http://localhost:5173; img-src 'self' data: asset: http://asset.localhost witcode-media: http://witcode-media.localhost http://localhost:5173; font-src 'self' data: http://localhost:5173; connect-src ipc: http://ipc.localhost http://localhost:5173 ws://localhost:5173; media-src 'self' witcode-media: http://witcode-media.localhost http://localhost:5173; frame-src http://witcode-sandbox.localhost witcode-sandbox://localhost http://localhost:5173"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "杭州空雨不流泪个人工作室 KYBLL .Inc",
+    "copyright": "Copyright © 2026 杭州空雨不流泪个人工作室 KYBLL .Inc",
+    "category": "DeveloperTool",
+    "shortDescription": "WitCode AI coding workspace",
+    "longDescription": "WitCode is a local-first AI coding workspace for desktop.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "native/windows-browser-import-helper/dist/witcode-browser-import-helper.exe": "native/windows-browser-import-helper/dist/witcode-browser-import-helper.exe",
+      "../plugins/browser-use": "plugins/browser-use",
+      "../plugins/computer-use": "plugins/computer-use",
+      "../plugins/node-repl-host": "plugins/node-repl-host"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "allowDowngrades": true,
+      "certificateThumbprint": "E966081C2A7D9DD0438D5A115D01D37574C5987D",
+      "digestAlgorithm": "sha256",
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "nsis/header.bmp",
+        "sidebarImage": "nsis/sidebar.bmp",
+        "installMode": "currentUser",
+        "languages": ["SimpChinese", "English"],
+        "displayLanguageSelector": true,
+        "startMenuFolder": "WitCode"
+      }
+    }
+  }
+}

@@ -1,0 +1,1830 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "methods": 40,
+    "notifications": 10,
+    "commandPayloadSchemas": 39,
+    "schemaExports": 280,
+    "staticTopics": 2,
+    "topicPatterns": 3,
+    "wireProtocolVersion": 3
+  },
+  "wireProtocolVersion": 3,
+  "methods": [
+    {
+      "key": "attachmentAbort",
+      "method": "v4/attachment/abort",
+      "line": 406
+    },
+    {
+      "key": "attachmentBegin",
+      "method": "v4/attachment/begin",
+      "line": 403
+    },
+    {
+      "key": "attachmentChunk",
+      "method": "v4/attachment/chunk",
+      "line": 404
+    },
+    {
+      "key": "attachmentCommit",
+      "method": "v4/attachment/commit",
+      "line": 405
+    },
+    {
+      "key": "attachmentPreviewSource",
+      "method": "v4/attachment/previewSource",
+      "line": 414
+    },
+    {
+      "key": "attachmentRead",
+      "method": "v4/attachment/read",
+      "line": 408
+    },
+    {
+      "key": "command",
+      "method": "v4/command",
+      "line": 416
+    },
+    {
+      "key": "commandsQuery",
+      "method": "v4/commands/query",
+      "line": 415
+    },
+    {
+      "key": "connectionFlow",
+      "method": "v4/connection/flow",
+      "line": 350
+    },
+    {
+      "key": "controllerResync",
+      "method": "v4/controller/resync",
+      "line": 352
+    },
+    {
+      "key": "controllerSubscribe",
+      "method": "v4/controller/subscribe",
+      "line": 351
+    },
+    {
+      "key": "controllerUnsubscribe",
+      "method": "v4/controller/unsubscribe",
+      "line": 353
+    },
+    {
+      "key": "conversationAttachmentRead",
+      "method": "v4/conversation/attachmentRead",
+      "line": 410
+    },
+    {
+      "key": "conversationAttachmentStat",
+      "method": "v4/conversation/attachmentStat",
+      "line": 412
+    },
+    {
+      "key": "backgroundBashOutput",
+      "method": "v4/conversation/backgroundBashOutput",
+      "line": 365
+    },
+    {
+      "key": "conversationContextComposition",
+      "method": "v4/conversation/contextComposition",
+      "line": 391
+    },
+    {
+      "key": "conversationFileChanges",
+      "method": "v4/conversation/fileChanges",
+      "line": 364
+    },
+    {
+      "key": "conversationFileRewindPreview",
+      "method": "v4/conversation/fileRewindPreview",
+      "line": 367
+    },
+    {
+      "key": "conversationInputPrediction",
+      "method": "v4/conversation/inputPrediction",
+      "line": 361
+    },
+    {
+      "key": "offPeakControl",
+      "method": "v4/conversation/offPeakControl",
+      "line": 366
+    },
+    {
+      "key": "conversationPlans",
+      "method": "v4/conversation/plans",
+      "line": 363
+    },
+    {
+      "key": "conversationResync",
+      "method": "v4/conversation/resync",
+      "line": 356
+    },
+    {
+      "key": "conversationRowsRange",
+      "method": "v4/conversation/rowsRange",
+      "line": 359
+    },
+    {
+      "key": "conversationSubscribe",
+      "method": "v4/conversation/subscribe",
+      "line": 354
+    },
+    {
+      "key": "conversationUnsubscribe",
+      "method": "v4/conversation/unsubscribe",
+      "line": 357
+    },
+    {
+      "key": "conversationUsage",
+      "method": "v4/conversation/usage",
+      "line": 388
+    },
+    {
+      "key": "conversationWorkflowRunArtifactData",
+      "method": "v4/conversation/workflowRunArtifactData",
+      "line": 378
+    },
+    {
+      "key": "conversationWorkflowRunArtifactRead",
+      "method": "v4/conversation/workflowRunArtifactRead",
+      "line": 379
+    },
+    {
+      "key": "conversationWorkflowRunArtifacts",
+      "method": "v4/conversation/workflowRunArtifacts",
+      "line": 377
+    },
+    {
+      "key": "conversationWorkflowRunEvents",
+      "method": "v4/conversation/workflowRunEvents",
+      "line": 370
+    },
+    {
+      "key": "conversationWorkflowRunNodeResult",
+      "method": "v4/conversation/workflowRunNodeResult",
+      "line": 383
+    },
+    {
+      "key": "conversationWorkflowRunWorkspace",
+      "method": "v4/conversation/workflowRunWorkspace",
+      "line": 382
+    },
+    {
+      "key": "conversationWorkflowRuns",
+      "method": "v4/conversation/workflowRuns",
+      "line": 371
+    },
+    {
+      "key": "sessionsIndexReconcile",
+      "method": "v4/sessionsIndex/reconcile",
+      "line": 355
+    },
+    {
+      "key": "sessionDeletionExecute",
+      "method": "v4/storage/sessionData/deletionExecute",
+      "line": 400
+    },
+    {
+      "key": "sessionDeletionPreview",
+      "method": "v4/storage/sessionData/deletionPreview",
+      "line": 396
+    },
+    {
+      "key": "sessionDeletionPreviewBatch",
+      "method": "v4/storage/sessionData/deletionPreviewBatch",
+      "line": 399
+    },
+    {
+      "key": "sessionDataMeasure",
+      "method": "v4/storage/sessionData/measure",
+      "line": 394
+    },
+    {
+      "key": "sessionDataPurge",
+      "method": "v4/storage/sessionData/purge",
+      "line": 395
+    },
+    {
+      "key": "usageStats",
+      "method": "v4/usage/stats",
+      "line": 387
+    }
+  ],
+  "notifications": [
+    {
+      "key": "conversationContextCompositionChanged",
+      "notification": "v4/conversation/contextCompositionChanged",
+      "line": 451
+    },
+    {
+      "key": "conversationFrame",
+      "notification": "v4/conversation/frame",
+      "line": 443
+    },
+    {
+      "key": "cuaPermissionObservation",
+      "notification": "v4/cua/permission-observation",
+      "line": 448
+    },
+    {
+      "key": "offPeakLifecycle",
+      "notification": "v4/offPeak/lifecycle",
+      "line": 441
+    },
+    {
+      "key": "pluginUiToolResult",
+      "notification": "v4/plugin-ui/tool-result",
+      "line": 449
+    },
+    {
+      "key": "conversationTelemetryFact",
+      "notification": "v4/telemetry/event",
+      "line": 445
+    },
+    {
+      "key": "localTtftFacts",
+      "notification": "v4/telemetry/local-ttft",
+      "line": 446
+    },
+    {
+      "key": "modelRequestMetrics",
+      "notification": "v4/telemetry/model-request-metrics",
+      "line": 453
+    },
+    {
+      "key": "turnAdmissionTelemetry",
+      "notification": "v4/telemetry/turn-admission",
+      "line": 454
+    },
+    {
+      "key": "turnFailureTelemetry",
+      "notification": "v4/telemetry/turn-failure",
+      "line": 456
+    }
+  ],
+  "commandPayloadSchemas": [
+    "amendWorkflowRunSettings",
+    "applyFileRewind",
+    "applyQueueItemsConfig",
+    "cancelBackgroundWork",
+    "compact",
+    "createSelectionSideSession",
+    "createSession",
+    "deleteQueueItem",
+    "deleteSession",
+    "discardSharedContext",
+    "editQueueItem",
+    "editUserQuery",
+    "forkAssistant",
+    "lockQueueItemEdit",
+    "pauseGoal",
+    "releaseQueueItemEdit",
+    "renameSession",
+    "reorderQueueItem",
+    "requestWorkspaceHookReview",
+    "resolveInteraction",
+    "respondWorkspaceHookReview",
+    "resumeGoal",
+    "resumeWorkflowRun",
+    "retryTurn",
+    "revokeWorkspaceHookTrust",
+    "sendGoalCommand",
+    "sendQueuedNow",
+    "sendText",
+    "setAssistantFeedback",
+    "setAutoDrain",
+    "setFollowupMode",
+    "setHighspeedMetrics",
+    "snoozeInteractionAutoResolution",
+    "startSavedWorkflow",
+    "stop",
+    "stopSubagent",
+    "switchCollaborationMode",
+    "switchModelConfig",
+    "toggleWorkspaceHookReviewItem"
+  ],
+  "topics": {
+    "static": [
+      {
+        "name": "CONTROLLER_TASKS_INDEX_TOPIC",
+        "topic": "controller/tasks-index",
+        "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+        "line": 9
+      },
+      {
+        "name": "CONTROLLER_WORKSPACES_TOPIC",
+        "topic": "controller/workspaces",
+        "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+        "line": 8
+      }
+    ],
+    "patterns": [
+      {
+        "pattern": "conversation/<sessionId>",
+        "prefix": "conversation/",
+        "builderFunctions": [
+          "conversationTopic"
+        ],
+        "parserFunctions": [
+          "parseConversationTopic"
+        ],
+        "file": "packages/shared/src/witcode-protocol-v4/transport.ts"
+      },
+      {
+        "pattern": "sessions-index/<workspaceId>",
+        "prefix": "sessions-index/",
+        "builderFunctions": [
+          "sessionsIndexTopic"
+        ],
+        "parserFunctions": [
+          "parseSessionsIndexTopic"
+        ],
+        "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts"
+      },
+      {
+        "pattern": "workspace-config/<workspaceId>",
+        "prefix": "workspace-config/",
+        "builderFunctions": [
+          "workspaceConfigTopic"
+        ],
+        "parserFunctions": [
+          "parseWorkspaceConfigTopic"
+        ],
+        "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts"
+      }
+    ]
+  },
+  "schemaExports": [
+    {
+      "name": "actionAvailabilitySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 153
+    },
+    {
+      "name": "activeWorkSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 54
+    },
+    {
+      "name": "activitySummaryDismissedSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 447
+    },
+    {
+      "name": "amendWorkflowRunSettingsPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-run-settings-command.ts",
+      "line": 15
+    },
+    {
+      "name": "amendWorkflowRunSettingsResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-run-settings-command.ts",
+      "line": 34
+    },
+    {
+      "name": "apiRetryStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 129
+    },
+    {
+      "name": "artifactRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 262
+    },
+    {
+      "name": "assistantTextRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 182
+    },
+    {
+      "name": "attachmentRefSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/attachment-ref.ts",
+      "line": 5
+    },
+    {
+      "name": "backgroundResultOriginMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 115
+    },
+    {
+      "name": "backgroundWorkSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 403
+    },
+    {
+      "name": "clientHelloSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 80
+    },
+    {
+      "name": "commandAckSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 564
+    },
+    {
+      "name": "commandEnvelopeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 440
+    },
+    {
+      "name": "commandKeySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 586
+    },
+    {
+      "name": "commandQueryItemSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 618
+    },
+    {
+      "name": "commandQueryTurnSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 610
+    },
+    {
+      "name": "commandResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 503
+    },
+    {
+      "name": "commandStateSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 394
+    },
+    {
+      "name": "commandTypeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 399
+    },
+    {
+      "name": "commandsQueryParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 595
+    },
+    {
+      "name": "commandsQueryResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 628
+    },
+    {
+      "name": "contextCompositionCategoryIdSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 71
+    },
+    {
+      "name": "contextCompositionCategorySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 81
+    },
+    {
+      "name": "contextCompositionItemSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 73
+    },
+    {
+      "name": "contextCompositionPhaseSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 92
+    },
+    {
+      "name": "contextCompositionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 95
+    },
+    {
+      "name": "controllerResyncParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 276
+    },
+    {
+      "name": "controllerResyncResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 291
+    },
+    {
+      "name": "controllerSubscribeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 258
+    },
+    {
+      "name": "controllerSubscribeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 273
+    },
+    {
+      "name": "controllerUnsubscribeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 294
+    },
+    {
+      "name": "conversationArtifactTypeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 250
+    },
+    {
+      "name": "conversationDeltaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 113
+    },
+    {
+      "name": "conversationInputDeliverySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 65
+    },
+    {
+      "name": "conversationInputDispatchSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 87
+    },
+    {
+      "name": "conversationInputIntentSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 94
+    },
+    {
+      "name": "conversationInputOrderSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 73
+    },
+    {
+      "name": "conversationInputSourceSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 37
+    },
+    {
+      "name": "conversationInputSteerSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+      "line": 80
+    },
+    {
+      "name": "conversationOpenTimingSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 152
+    },
+    {
+      "name": "conversationResyncParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 520
+    },
+    {
+      "name": "conversationRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 459
+    },
+    {
+      "name": "conversationRowTargetSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/core.ts",
+      "line": 11
+    },
+    {
+      "name": "conversationSnapshotSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 559
+    },
+    {
+      "name": "conversationTelemetryFactSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/telemetry.ts",
+      "line": 353
+    },
+    {
+      "name": "conversationTopicFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 208
+    },
+    {
+      "name": "conversationTopicWireCandidateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 230
+    },
+    {
+      "name": "conversationTopicWireFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 222
+    },
+    {
+      "name": "createSessionRequestedConfigSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/create-session-config.ts",
+      "line": 4
+    },
+    {
+      "name": "cuaAppIdentitySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 208
+    },
+    {
+      "name": "cuaPermissionObservationSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/cuaPermission.ts",
+      "line": 29
+    },
+    {
+      "name": "cuaRequestAccessStatusSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/cuaPermission.ts",
+      "line": 5
+    },
+    {
+      "name": "displayConversationRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 526
+    },
+    {
+      "name": "errorAttributionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 73
+    },
+    {
+      "name": "forkTargetCwdSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 64
+    },
+    {
+      "name": "goalIterationStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 478
+    },
+    {
+      "name": "goalStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 485
+    },
+    {
+      "name": "helloMessageSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 53
+    },
+    {
+      "name": "hookExecutionDescriptorSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 297
+    },
+    {
+      "name": "hookExecutionProjectionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 313
+    },
+    {
+      "name": "hookInvocationRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 333
+    },
+    {
+      "name": "hostCapabilitiesSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 25
+    },
+    {
+      "name": "inputRoutingSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 175
+    },
+    {
+      "name": "interactionAutoResolutionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 332
+    },
+    {
+      "name": "modelRequestMetricsFactSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/telemetry.ts",
+      "line": 366
+    },
+    {
+      "name": "pendingInteractionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 347
+    },
+    {
+      "name": "pendingInteractionSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 23
+    },
+    {
+      "name": "permissionRequestPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 273
+    },
+    {
+      "name": "planItemSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 471
+    },
+    {
+      "name": "planStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 512
+    },
+    {
+      "name": "pluginInstallRequestPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/pluginInstall.ts",
+      "line": 96
+    },
+    {
+      "name": "pluginUiResourceSubscriberSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 74
+    },
+    {
+      "name": "presentWorkspaceHookReviewRequestSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 183
+    },
+    {
+      "name": "queueItemEditLockSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 223
+    },
+    {
+      "name": "queueItemSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 232
+    },
+    {
+      "name": "queueStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 247
+    },
+    {
+      "name": "reasoningRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 194
+    },
+    {
+      "name": "replacementInputKindSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/submission.ts",
+      "line": 74
+    },
+    {
+      "name": "requestWorkspaceHookReviewTargetSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 67
+    },
+    {
+      "name": "routedTopicFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 327
+    },
+    {
+      "name": "routedTopicWireCandidateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 339
+    },
+    {
+      "name": "routedTopicWireFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 333
+    },
+    {
+      "name": "rowActionsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 39
+    },
+    {
+      "name": "rowsWindowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 519
+    },
+    {
+      "name": "runningSubagentSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 428
+    },
+    {
+      "name": "runtimeInitializationSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 547
+    },
+    {
+      "name": "savedWorkflowStartRejectionReasonSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-command-rejections.ts",
+      "line": 9
+    },
+    {
+      "name": "sessionActionAvailabilitySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 160
+    },
+    {
+      "name": "sessionConfigStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-config.ts",
+      "line": 5
+    },
+    {
+      "name": "sessionControlSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 137
+    },
+    {
+      "name": "sessionErrorInfoSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 115
+    },
+    {
+      "name": "sessionMetaStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 185
+    },
+    {
+      "name": "sessionModelTransitionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-config.ts",
+      "line": 31
+    },
+    {
+      "name": "sessionPendingInteractionSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 12
+    },
+    {
+      "name": "sessionPhaseSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 29
+    },
+    {
+      "name": "sessionSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 29
+    },
+    {
+      "name": "sessionUsageStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 201
+    },
+    {
+      "name": "sessionWorkflowActivitySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index-workflow-activity.ts",
+      "line": 80
+    },
+    {
+      "name": "sessionWorkflowPhaseStatusSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index-workflow-activity.ts",
+      "line": 32
+    },
+    {
+      "name": "sessionWorkflowPhaseSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index-workflow-activity.ts",
+      "line": 35
+    },
+    {
+      "name": "sessionWorkflowRunSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index-workflow-activity.ts",
+      "line": 53
+    },
+    {
+      "name": "sessionsIndexDeltaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 75
+    },
+    {
+      "name": "sessionsIndexReconcileParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 83
+    },
+    {
+      "name": "sessionsIndexReconcileResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 90
+    },
+    {
+      "name": "sessionsIndexSnapshotSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+      "line": 65
+    },
+    {
+      "name": "sessionsIndexTopicFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 240
+    },
+    {
+      "name": "sessionsIndexTopicWireCandidateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 260
+    },
+    {
+      "name": "sessionsIndexTopicWireFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 252
+    },
+    {
+      "name": "sharedContextImportStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/shared-context-import.ts",
+      "line": 33
+    },
+    {
+      "name": "sharedContextRefSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/shared-context-ref.ts",
+      "line": 3
+    },
+    {
+      "name": "stableForkTargetSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/fork.ts",
+      "line": 4
+    },
+    {
+      "name": "statePatchSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 43
+    },
+    {
+      "name": "stopTargetKindSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 41
+    },
+    {
+      "name": "streamablePathSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/core.ts",
+      "line": 24
+    },
+    {
+      "name": "subagentProjectionStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 454
+    },
+    {
+      "name": "subagentResultMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 110
+    },
+    {
+      "name": "subagentRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 278
+    },
+    {
+      "name": "submissionModeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/submission.ts",
+      "line": 4
+    },
+    {
+      "name": "subscribeAckSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 137
+    },
+    {
+      "name": "subscribeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 123
+    },
+    {
+      "name": "timelineMarkerLaneSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 438
+    },
+    {
+      "name": "timelineMarkerPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 359
+    },
+    {
+      "name": "timelineMarkerRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 445
+    },
+    {
+      "name": "timestampSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/core.ts",
+      "line": 20
+    },
+    {
+      "name": "toolCallCreateWorkflowDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/create-workflow-display.ts",
+      "line": 169
+    },
+    {
+      "name": "toolCallDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/toolDisplay.ts",
+      "line": 279
+    },
+    {
+      "name": "toolCallEvalWorkflowSnippetDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 197
+    },
+    {
+      "name": "toolCallGetWorkflowRunDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 144
+    },
+    {
+      "name": "toolCallListModelsDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 249
+    },
+    {
+      "name": "toolCallListWorkflowRunsDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 188
+    },
+    {
+      "name": "toolCallResumeWorkflowRunDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 277
+    },
+    {
+      "name": "toolCallRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 217
+    },
+    {
+      "name": "toolCallSavedWorkflowListDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+      "line": 212
+    },
+    {
+      "name": "toolOutputSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/toolDisplay.ts",
+      "line": 177
+    },
+    {
+      "name": "toolProgressSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/toolDisplay.ts",
+      "line": 191
+    },
+    {
+      "name": "toolResultDisplaySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/toolDisplay.ts",
+      "line": 24
+    },
+    {
+      "name": "topicFrameDeliveryKindSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/wire.ts",
+      "line": 16
+    },
+    {
+      "name": "topicWireBase64Schema",
+      "file": "packages/shared/src/witcode-protocol-v4/wire-binary.ts",
+      "line": 5
+    },
+    {
+      "name": "topicWireChecksumSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/wire.ts",
+      "line": 7
+    },
+    {
+      "name": "topicWireFrameCandidateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/wire.ts",
+      "line": 49
+    },
+    {
+      "name": "turnAdmissionTelemetrySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/telemetry.ts",
+      "line": 389
+    },
+    {
+      "name": "turnFailureTelemetrySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/telemetry.ts",
+      "line": 408
+    },
+    {
+      "name": "turnHeaderRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 68
+    },
+    {
+      "name": "turnWorkSegmentSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 57
+    },
+    {
+      "name": "unreadableRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 501
+    },
+    {
+      "name": "userInputOptionPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 297
+    },
+    {
+      "name": "userInputQuestionPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 305
+    },
+    {
+      "name": "userInputRequestPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 313
+    },
+    {
+      "name": "userInputRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/rows.ts",
+      "line": 121
+    },
+    {
+      "name": "v4AttachmentAbortParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1026
+    },
+    {
+      "name": "v4AttachmentAbortResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1028
+    },
+    {
+      "name": "v4AttachmentBeginParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 907
+    },
+    {
+      "name": "v4AttachmentBeginResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 939
+    },
+    {
+      "name": "v4AttachmentChunkParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 979
+    },
+    {
+      "name": "v4AttachmentChunkResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1007
+    },
+    {
+      "name": "v4AttachmentCommitParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1022
+    },
+    {
+      "name": "v4AttachmentCommitResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1024
+    },
+    {
+      "name": "v4AttachmentPreviewSourceParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1054
+    },
+    {
+      "name": "v4AttachmentPreviewSourceResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1074
+    },
+    {
+      "name": "v4AttachmentPutParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 885
+    },
+    {
+      "name": "v4AttachmentPutResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 895
+    },
+    {
+      "name": "v4AttachmentReadParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1031
+    },
+    {
+      "name": "v4AttachmentReadResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1088
+    },
+    {
+      "name": "v4BackgroundBashOutputParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 421
+    },
+    {
+      "name": "v4ColdResumeWorkspaceSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/core.ts",
+      "line": 109
+    },
+    {
+      "name": "v4ConnectionFlowParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 430
+    },
+    {
+      "name": "v4ConnectionFlowResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 438
+    },
+    {
+      "name": "v4ConnectionFlowStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 427
+    },
+    {
+      "name": "v4ConversationAttachmentReadParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1150
+    },
+    {
+      "name": "v4ConversationAttachmentReadResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1165
+    },
+    {
+      "name": "v4ConversationAttachmentStatParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1202
+    },
+    {
+      "name": "v4ConversationAttachmentStatResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 1215
+    },
+    {
+      "name": "v4ConversationContextCompositionChangedSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 146
+    },
+    {
+      "name": "v4ConversationContextCompositionParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 126
+    },
+    {
+      "name": "v4ConversationContextCompositionResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+      "line": 138
+    },
+    {
+      "name": "v4ConversationFileChangesParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 621
+    },
+    {
+      "name": "v4ConversationFileChangesResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 632
+    },
+    {
+      "name": "v4ConversationFileRewindPreviewParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 784
+    },
+    {
+      "name": "v4ConversationFileRewindPreviewResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 833
+    },
+    {
+      "name": "v4ConversationInputPredictionParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-prediction/contract.ts",
+      "line": 46
+    },
+    {
+      "name": "v4ConversationInputPredictionResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/input-prediction/contract.ts",
+      "line": 61
+    },
+    {
+      "name": "v4ConversationPlansParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 593
+    },
+    {
+      "name": "v4ConversationPlansResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 601
+    },
+    {
+      "name": "v4ConversationResyncParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 536
+    },
+    {
+      "name": "v4ConversationResyncResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 544
+    },
+    {
+      "name": "v4ConversationRowsRangeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 562
+    },
+    {
+      "name": "v4ConversationRowsRangeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 578
+    },
+    {
+      "name": "v4ConversationSubscribeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 464
+    },
+    {
+      "name": "v4ConversationSubscribeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 493
+    },
+    {
+      "name": "v4ConversationUnsubscribeParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 551
+    },
+    {
+      "name": "v4ConversationUsageParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 860
+    },
+    {
+      "name": "v4ConversationUsageResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 866
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactDataParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 210
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactDataResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 238
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactReadParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 279
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactReadResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 294
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactsParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 186
+    },
+    {
+      "name": "v4ConversationWorkflowRunArtifactsResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 197
+    },
+    {
+      "name": "v4ConversationWorkflowRunEventsParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 671
+    },
+    {
+      "name": "v4ConversationWorkflowRunEventsResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 685
+    },
+    {
+      "name": "v4ConversationWorkflowRunNodeResultParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 116
+    },
+    {
+      "name": "v4ConversationWorkflowRunNodeResultResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 131
+    },
+    {
+      "name": "v4ConversationWorkflowRunSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 739
+    },
+    {
+      "name": "v4ConversationWorkflowRunWorkspaceParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 89
+    },
+    {
+      "name": "v4ConversationWorkflowRunWorkspaceResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 100
+    },
+    {
+      "name": "v4ConversationWorkflowRunsParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 727
+    },
+    {
+      "name": "v4ConversationWorkflowRunsResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 774
+    },
+    {
+      "name": "v4SessionDataMeasureResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 22
+    },
+    {
+      "name": "v4SessionDataParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 11
+    },
+    {
+      "name": "v4SessionDataPurgeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 31
+    },
+    {
+      "name": "v4SessionDeletionExecuteParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 113
+    },
+    {
+      "name": "v4SessionDeletionParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 54
+    },
+    {
+      "name": "v4SessionDeletionPreviewBatchItemSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 100
+    },
+    {
+      "name": "v4SessionDeletionPreviewBatchParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 92
+    },
+    {
+      "name": "v4SessionDeletionPreviewBatchResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 107
+    },
+    {
+      "name": "v4SessionDeletionPreviewSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 61
+    },
+    {
+      "name": "v4SessionDeletionResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+      "line": 120
+    },
+    {
+      "name": "v4SessionsIndexSubscribeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 501
+    },
+    {
+      "name": "v4UsageStatsParamsSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 848
+    },
+    {
+      "name": "v4UsageStatsResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 855
+    },
+    {
+      "name": "v4WorkspaceConfigSubscribeResultSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 509
+    },
+    {
+      "name": "windowHostControllerTaskActivitySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 79
+    },
+    {
+      "name": "windowHostControllerTaskDeltaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 187
+    },
+    {
+      "name": "windowHostControllerTaskFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 251
+    },
+    {
+      "name": "windowHostControllerTaskRowSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 93
+    },
+    {
+      "name": "windowHostControllerTasksSnapshotSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 155
+    },
+    {
+      "name": "windowHostControllerTopicSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 11
+    },
+    {
+      "name": "windowHostControllerWorkspaceDeltaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 166
+    },
+    {
+      "name": "windowHostControllerWorkspaceFactSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 37
+    },
+    {
+      "name": "windowHostControllerWorkspaceFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 242
+    },
+    {
+      "name": "windowHostControllerWorkspacesSnapshotSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 144
+    },
+    {
+      "name": "windowHostTaskAddressSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/controller.ts",
+      "line": 17
+    },
+    {
+      "name": "workflowBlockedMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 102
+    },
+    {
+      "name": "workflowLaunchMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 173
+    },
+    {
+      "name": "workflowNotificationMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 16
+    },
+    {
+      "name": "workflowRunActorSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 207
+    },
+    {
+      "name": "workflowRunArtifactKindSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 31
+    },
+    {
+      "name": "workflowRunArtifactSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 134
+    },
+    {
+      "name": "workflowRunArtifactSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 166
+    },
+    {
+      "name": "workflowRunArtifactVersionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+      "line": 104
+    },
+    {
+      "name": "workflowRunConcurrencySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 322
+    },
+    {
+      "name": "workflowRunEntryRefSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 107
+    },
+    {
+      "name": "workflowRunHeaderKeySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 97
+    },
+    {
+      "name": "workflowRunHeaderPatchSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 93
+    },
+    {
+      "name": "workflowRunHeaderSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/delta.ts",
+      "line": 89
+    },
+    {
+      "name": "workflowRunHoleSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 405
+    },
+    {
+      "name": "workflowRunNodeLastToolSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 237
+    },
+    {
+      "name": "workflowRunNodeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 254
+    },
+    {
+      "name": "workflowRunPendingQuestionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 375
+    },
+    {
+      "name": "workflowRunPhaseSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 140
+    },
+    {
+      "name": "workflowRunReportSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 345
+    },
+    {
+      "name": "workflowRunSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 419
+    },
+    {
+      "name": "workflowRunSettingsRejectionReasonSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-run-settings-command.ts",
+      "line": 46
+    },
+    {
+      "name": "workflowRunUnlistedPhaseSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 159
+    },
+    {
+      "name": "workflowRunUsageSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 174
+    },
+    {
+      "name": "workflowRunWorkspaceNodeErrorSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 42
+    },
+    {
+      "name": "workflowRunWorkspaceNodeKindSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 34
+    },
+    {
+      "name": "workflowRunWorkspaceNodeSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 70
+    },
+    {
+      "name": "workflowRunWorkspaceNodeStatusSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 38
+    },
+    {
+      "name": "workflowRunWorkspaceNodeSummarySchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+      "line": 55
+    },
+    {
+      "name": "workflowRunsStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+      "line": 585
+    },
+    {
+      "name": "workflowSettingsAmendMetaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+      "line": 150
+    },
+    {
+      "name": "workspaceConfigDeltaSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 66
+    },
+    {
+      "name": "workspaceConfigOptionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 29
+    },
+    {
+      "name": "workspaceConfigSelectValueSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 13
+    },
+    {
+      "name": "workspaceConfigSnapshotSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 56
+    },
+    {
+      "name": "workspaceConfigStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 50
+    },
+    {
+      "name": "workspaceConfigTopicFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 277
+    },
+    {
+      "name": "workspaceConfigTopicWireCandidateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 308
+    },
+    {
+      "name": "workspaceConfigTopicWireFrameSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/transport.ts",
+      "line": 293
+    },
+    {
+      "name": "workspaceHookAdmissionStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 532
+    },
+    {
+      "name": "workspaceHookReviewCommandTargetSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 33
+    },
+    {
+      "name": "workspaceHookReviewDecisionSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 20
+    },
+    {
+      "name": "workspaceHookReviewRequestPayloadSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 79
+    },
+    {
+      "name": "workspaceHookReviewTrustStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 9
+    },
+    {
+      "name": "workspaceHookTrustRevokeTargetSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts",
+      "line": 50
+    },
+    {
+      "name": "workspaceMcpAdmissionStateSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+      "line": 539
+    },
+    {
+      "name": "workspaceSlashCommandSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+      "line": 41
+    },
+    {
+      "name": "worktreeCreationRecordSchema",
+      "file": "packages/shared/src/witcode-protocol-v4/command.ts",
+      "line": 46
+    }
+  ],
+  "sourceFiles": [
+    "packages/shared/src/witcode-protocol-v4/apply.ts",
+    "packages/shared/src/witcode-protocol-v4/attachment-faults.ts",
+    "packages/shared/src/witcode-protocol-v4/attachment-ref.ts",
+    "packages/shared/src/witcode-protocol-v4/coalesce.ts",
+    "packages/shared/src/witcode-protocol-v4/command.ts",
+    "packages/shared/src/witcode-protocol-v4/context-composition/contract.ts",
+    "packages/shared/src/witcode-protocol-v4/context-composition/module.ts",
+    "packages/shared/src/witcode-protocol-v4/controller.ts",
+    "packages/shared/src/witcode-protocol-v4/core.ts",
+    "packages/shared/src/witcode-protocol-v4/create-session-config.ts",
+    "packages/shared/src/witcode-protocol-v4/create-workflow-display.ts",
+    "packages/shared/src/witcode-protocol-v4/cuaPermission.ts",
+    "packages/shared/src/witcode-protocol-v4/delta.ts",
+    "packages/shared/src/witcode-protocol-v4/fork.ts",
+    "packages/shared/src/witcode-protocol-v4/index.ts",
+    "packages/shared/src/witcode-protocol-v4/input-intent.ts",
+    "packages/shared/src/witcode-protocol-v4/input-prediction/contract.ts",
+    "packages/shared/src/witcode-protocol-v4/input-prediction/module.ts",
+    "packages/shared/src/witcode-protocol-v4/pluginInstall.ts",
+    "packages/shared/src/witcode-protocol-v4/profiles.ts",
+    "packages/shared/src/witcode-protocol-v4/rows.ts",
+    "packages/shared/src/witcode-protocol-v4/session-config.ts",
+    "packages/shared/src/witcode-protocol-v4/session-data/contract.ts",
+    "packages/shared/src/witcode-protocol-v4/session-data/index.ts",
+    "packages/shared/src/witcode-protocol-v4/session-data/module.ts",
+    "packages/shared/src/witcode-protocol-v4/sessions-index-workflow-activity.ts",
+    "packages/shared/src/witcode-protocol-v4/sessions-index.ts",
+    "packages/shared/src/witcode-protocol-v4/shared-context-import.ts",
+    "packages/shared/src/witcode-protocol-v4/shared-context-ref.ts",
+    "packages/shared/src/witcode-protocol-v4/snapshot.ts",
+    "packages/shared/src/witcode-protocol-v4/submission.ts",
+    "packages/shared/src/witcode-protocol-v4/telemetry.ts",
+    "packages/shared/src/witcode-protocol-v4/toolDisplay.ts",
+    "packages/shared/src/witcode-protocol-v4/transport.ts",
+    "packages/shared/src/witcode-protocol-v4/wire-assembler.ts",
+    "packages/shared/src/witcode-protocol-v4/wire-binary.ts",
+    "packages/shared/src/witcode-protocol-v4/wire-codec.ts",
+    "packages/shared/src/witcode-protocol-v4/wire-fault.ts",
+    "packages/shared/src/witcode-protocol-v4/wire-reassembly.ts",
+    "packages/shared/src/witcode-protocol-v4/wire.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-artifact.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-artifacts.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-command-rejections.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-observation-display.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-row-meta.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-run-settings-command.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-actor-session.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-actor-status.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-artifacts.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-caps.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-concurrency.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-delta.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-entries.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-eviction.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-holes.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-legacy.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-lineage.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-node-progress.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-phases.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-reducer.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-started.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-tables.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs-unlisted.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-runs.ts",
+    "packages/shared/src/witcode-protocol-v4/workflow-workspace.ts",
+    "packages/shared/src/witcode-protocol-v4/workspace-config.ts",
+    "packages/shared/src/witcode-protocol-v4/workspace-hook-review.ts"
+  ]
+}

@@ -1,0 +1,27 @@
+[package]
+name = "witcode-browser-webview2"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Engine trait, session logic and WebView2/Tauri adapter for WitCode embedded browser"
+
+[dependencies]
+base64 = "0.22.1"
+serde_json = "1.0.154"
+tauri = { version = "=2.13.0", features = ["unstable"] }
+thiserror = "2.0.21"
+witcode-browser = { path = "../witcode-browser" }
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+] }
+
+# Standalone package: keep the Tauri/WebView2 dependency tree out of the root
+# pure-Rust workspace (Linux `cargo test --workspace` must not require gtk/webkit).
+[workspace]

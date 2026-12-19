@@ -1,0 +1,24 @@
+[package]
+name = "witcode-extensions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust plugin and extension services: plugins, plugin-management, extensions, extension-views and extension-grants"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock"] }
+reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11.3"
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync", "time"] }
+tracing = { workspace = true }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["sync", "time", "net", "io-util", "rt", "macros", "rt-multi-thread"] }

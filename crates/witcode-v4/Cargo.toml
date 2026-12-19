@@ -1,0 +1,16 @@
+[package]
+name = "witcode-v4"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "WitCode v4.2 V4 conversation protocol core: command envelope/ACK validation, command inbox idempotency/CAS, conversation/sessions-index/workspace-config topics, snapshot/delta frames and in-memory replay runtime."
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+tokio = { version = "1.54.1", features = ["sync", "rt", "macros"] }
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"

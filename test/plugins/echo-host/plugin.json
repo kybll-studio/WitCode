@@ -1,0 +1,13 @@
+{
+  "name": "echo-host",
+  "version": "0.1.0",
+  "description": "P17 executable-plugin fixture: JSON-RPC echo, timed subscription events and --crash.",
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "main": "host.mjs",
+    "activationEvents": ["onStartup"],
+    "grants": ["sessions.read", "notifications"],
+    "host": { "args": ["--fixture"] },
+    "contributes": {}
+  }
+}

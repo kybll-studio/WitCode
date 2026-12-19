@@ -1,0 +1,4 @@
+        Self {
+            name: String::from("default"),
+            retries: 3,
+        }

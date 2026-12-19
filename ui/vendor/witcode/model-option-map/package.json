@@ -1,0 +1,10 @@
+{
+  "name": "@witcode/model-option-map",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {}
+}

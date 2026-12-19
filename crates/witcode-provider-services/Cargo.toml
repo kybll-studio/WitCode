@@ -1,0 +1,43 @@
+[package]
+name = "witcode-provider-services"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust provider services: provider-settings, model-selection, provider-provisioning-target and provider-provisioning-status channels"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+regex = "1.13.2"
+sha2 = "0.11.3"
+thiserror = { workspace = true }
+tokio = { version = "1.54.1", features = [
+    "rt",
+    "rt-multi-thread",
+    "sync",
+    "time",
+    "macros",
+    "net",
+    "io-util",
+    "fs",
+] }
+tracing = { workspace = true }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+witcode-provider = { path = "../witcode-provider" }
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-settings = { path = "../witcode-settings" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = [
+    "rt",
+    "rt-multi-thread",
+    "sync",
+    "time",
+    "macros",
+    "net",
+    "io-util",
+] }

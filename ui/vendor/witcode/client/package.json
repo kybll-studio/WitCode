@@ -1,0 +1,15 @@
+{
+  "name": "@witcode/client",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./globals": "./src/globals.d.ts"
+  },
+  "dependencies": {
+    "@witcode/rpc": "workspace:*",
+    "@witcode/services": "workspace:*",
+    "@witcode/shared": "workspace:*"
+  }
+}

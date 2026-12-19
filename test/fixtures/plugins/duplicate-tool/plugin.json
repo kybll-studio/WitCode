@@ -1,0 +1,23 @@
+{
+  "name": "duplicate-tool",
+  "version": "0.1.0",
+  "description": "Structurally valid manifest whose model-visible tool name collides with plugins/hello.",
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "activationEvents": ["onStartup"],
+    "grants": [],
+    "contributes": {
+      "tools": [
+        {
+          "id": "duplicate-tool.echo",
+          "name": "hello_echo",
+          "description": "Echo the provided text.",
+          "input_schema": { "type": "object" },
+          "output_safety": "exact",
+          "risk_level": "low",
+          "side_effect_scope": "none"
+        }
+      ]
+    }
+  }
+}

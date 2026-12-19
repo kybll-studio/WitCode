@@ -1,0 +1,204 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Inspect the workspace, then make a small note."
+    },
+    {
+      "role": "assistant",
+      "content": "I will list the workspace.",
+      "tool_calls": [
+        {
+          "call_id": "call_0001",
+          "name": "fs_list",
+          "args": {
+            "path": "/fixtures/workspace"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0001",
+      "content": "/fixtures/workspace:\nREADME.md\nCargo.toml"
+    },
+    {
+      "role": "assistant",
+      "content": "Two checks in parallel.",
+      "tool_calls": [
+        {
+          "call_id": "call_0002",
+          "name": "fs_stat",
+          "args": {
+            "path": "/fixtures/workspace/README.md"
+          }
+        },
+        {
+          "call_id": "call_0003",
+          "name": "fs_read",
+          "args": {
+            "path": "/fixtures/workspace/Cargo.toml"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0002",
+      "content": "README.md 1.2 KiB"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0003",
+      "content": "[package]\nname = \"fixture\""
+    },
+    {
+      "role": "assistant",
+      "content": "Writing and reading back.",
+      "tool_calls": [
+        {
+          "call_id": "call_0004",
+          "name": "fs_write",
+          "args": {
+            "path": "/fixtures/workspace/notes.txt",
+            "content": "hello\n"
+          }
+        },
+        {
+          "call_id": "call_0005",
+          "name": "fs_read",
+          "args": {
+            "path": "/fixtures/workspace/notes.txt"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0004",
+      "content": "wrote 6 bytes"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0005",
+      "content": "hello\n"
+    },
+    {
+      "role": "assistant",
+      "content": "One more check and a long command.",
+      "tool_calls": [
+        {
+          "call_id": "call_0006",
+          "name": "search",
+          "args": {
+            "pattern": "TODO",
+            "path": "/fixtures/workspace"
+          }
+        },
+        {
+          "call_id": "call_0007",
+          "name": "shell_exec",
+          "args": {
+            "command": "cargo test"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0006",
+      "content": "1 match: line 12"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0007",
+      "content": "tool result missing (interrupted)"
+    },
+    {
+      "role": "assistant",
+      "content": "Interrupted by a new assistant message."
+    },
+    {
+      "role": "user",
+      "content": "Please summarize instead."
+    },
+    {
+      "role": "assistant",
+      "content": "Reading the summary.",
+      "tool_calls": [
+        {
+          "call_id": "call_0008",
+          "name": "fs_read",
+          "args": {
+            "path": "/fixtures/workspace/README.md"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0008",
+      "content": "tool result missing (interrupted)"
+    },
+    {
+      "role": "user",
+      "content": "Stop."
+    },
+    {
+      "role": "assistant",
+      "content": "Okay, stopping."
+    },
+    {
+      "role": "assistant",
+      "content": "One last command before closing.",
+      "tool_calls": [
+        {
+          "call_id": "call_0009",
+          "name": "shell_exec",
+          "args": {
+            "command": "git status"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_0009",
+      "content": "tool result missing (interrupted)"
+    }
+  ],
+  "paired_calls": [
+    "call_0001",
+    "call_0002",
+    "call_0003",
+    "call_0004",
+    "call_0005",
+    "call_0006"
+  ],
+  "unmatched_calls": [
+    "call_0007",
+    "call_0008",
+    "call_0009"
+  ],
+  "discarded_duplicates": [
+    "call_0004"
+  ],
+  "warnings": [
+    {
+      "kind": "duplicate_observation",
+      "call_id": "call_0004"
+    },
+    {
+      "kind": "batch_interrupted",
+      "call_id": "call_0007"
+    },
+    {
+      "kind": "batch_interrupted",
+      "call_id": "call_0008"
+    },
+    {
+      "kind": "batch_unterminated",
+      "call_id": "call_0009"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[package]
+name = "witcode-shared"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode shared wire constants generated from the upstream TypeScript sources"

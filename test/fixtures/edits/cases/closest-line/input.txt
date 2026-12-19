@@ -1,0 +1,5 @@
+fn load() -> Config {
+    let config = load_config()?;
+    let total = compute_total(config);
+    total
+}

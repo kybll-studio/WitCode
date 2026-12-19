@@ -1,0 +1,30 @@
+[package]
+name = "witcode-task-service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust Host `witcode-task` ServiceChannel (66 methods, 6 events, task index, Claude import, model trajectory, agent turn runtime)"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock", "serde"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11.3"
+thiserror.workspace = true
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+tracing.workspace = true
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+witcode-agent = { path = "../witcode-agent" }
+witcode-host = { path = "../witcode-host" }
+witcode-project = { path = "../witcode-project" }
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-session = { path = "../witcode-session" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }
+witcode-tools = { path = "../witcode-tools" }
+witcode-v4 = { path = "../witcode-v4" }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }

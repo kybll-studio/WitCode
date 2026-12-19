@@ -1,0 +1,17 @@
+[package]
+name = "witcode-browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure Rust core for WitCode embedded browser: BrowserHost/tabs, residency state machine, URL policy, preview grants, CDP allow-list, site permissions, download limits and tab persistence"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11.3"
+thiserror = { workspace = true }
+witcode-storage = { path = "../witcode-storage" }
+
+[dev-dependencies]
+tempfile = "3.27.0"

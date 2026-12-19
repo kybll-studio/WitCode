@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "description": "Valid JSON but missing the required plugin name.",
+  "extension": {
+    "engines": { "witcode": "^0.1.0" },
+    "activationEvents": ["onStartup"]
+  }
+}

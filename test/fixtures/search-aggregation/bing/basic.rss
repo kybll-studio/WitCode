@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+  <title>Bing: rust</title>
+  <item>
+    <title><![CDATA[Rust Programming Language]]></title>
+    <link>https://www.rust-lang.org/</link>
+    <description><![CDATA[A language empowering everyone to build reliable software.]]></description>
+  </item>
+</channel></rss>

@@ -1,0 +1,15 @@
+{
+  "name": "@witcode/rpc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VS Code style IPC communication abstraction framework",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "dependencies": {}
+}

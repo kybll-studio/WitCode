@@ -1,0 +1,12 @@
+packages:
+  - "vendor/witcode/*"
+nodeLinker: hoisted
+allowBuilds:
+  esbuild: true
+  msw: true
+overrides:
+  react: 19.2.7
+  react-dom: 19.2.7
+patchedDependencies:
+  "@aiden0z/pptx-renderer@1.2.4": patches/@aiden0z__pptx-renderer@1.2.4.patch
+  "@extend-ai/react-xlsx@0.16.0": patches/@extend-ai__react-xlsx@0.16.0.patch

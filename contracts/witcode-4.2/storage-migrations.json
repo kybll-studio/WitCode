@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "tasksDatabaseBaseVersions": 6,
+    "tasksDatabaseScopedVersions": 2,
+    "tasksDatabaseBaseVersionList": [
+      "0001",
+      "0002",
+      "0003",
+      "0004",
+      "0006",
+      "0007"
+    ],
+    "tasksDatabaseScopedVersionList": [
+      "scoped:0004_controller_remote_identity",
+      "scoped:0005_source_server_workspace_schema"
+    ],
+    "sessionStoreVersions": 26,
+    "sessionStoreVersionList": [
+      "0001",
+      "0002",
+      "0003",
+      "0004",
+      "0005",
+      "0006",
+      "0007",
+      "0008",
+      "0009",
+      "0010",
+      "0011",
+      "0012",
+      "0013",
+      "0014",
+      "0015",
+      "0016",
+      "0017",
+      "0018",
+      "0019",
+      "0020",
+      "0021",
+      "0022",
+      "0023",
+      "0025",
+      "0026",
+      "0027"
+    ],
+    "sessionStoreMissingNumbers": [
+      "0024"
+    ],
+    "sqlFiles": 2,
+    "filesHashed": 35
+  },
+  "tasksDatabase": {
+    "database": "tasks-index.sqlite",
+    "migrationsFile": {
+      "path": "packages/services/src/session/tasksDatabase/migrations.ts",
+      "bytes": 13433,
+      "sha256": "e61387fd6e1bb31464d10faf7f75b303e03c9dcca064b371669caad36f95e010",
+      "appVersions": [
+        "3.12.0"
+      ]
+    },
+    "journalTable": "tasks_schema_migration",
+    "baseMigrations": [
+      {
+        "id": "0001_adopt_task_schema",
+        "version": "0001",
+        "touchedTables": [
+          "tasks",
+          "task_groups",
+          "task_group_members",
+          "task_group_view_node_orders",
+          "task_group_workspace_bootstraps",
+          "automations",
+          "automation_runs",
+          "off_peak_tasks"
+        ],
+        "scope": "base"
+      },
+      {
+        "id": "0002_provider_selection",
+        "version": "0002",
+        "touchedTables": [
+          "automations"
+        ],
+        "scope": "base"
+      },
+      {
+        "id": "0003_official_glm_selection",
+        "version": "0003",
+        "touchedTables": [
+          "automations"
+        ],
+        "scope": "base"
+      },
+      {
+        "id": "0004_project_execution_scopes",
+        "version": "0004",
+        "touchedTables": [
+          "automations",
+          "off_peak_tasks"
+        ],
+        "scope": "base"
+      },
+      {
+        "id": "0006_task_group_admissions",
+        "version": "0006",
+        "touchedTables": [
+          "task_group_admissions"
+        ],
+        "scope": "base"
+      },
+      {
+        "id": "0007_task_permanent_deletion",
+        "version": "0007",
+        "touchedTables": [
+          "task_purge"
+        ],
+        "scope": "base"
+      }
+    ],
+    "scopedMigrations": [
+      {
+        "id": "0004_controller_remote_identity",
+        "version": "0004",
+        "touchedTables": [
+          "controller_remote_identity_migrations"
+        ],
+        "scope": "scoped"
+      },
+      {
+        "id": "0005_source_server_workspace_schema",
+        "version": "0005",
+        "touchedTables": [
+          "workspace_alias",
+          "workspace_migration_schema_version",
+          "workspace_migration_ledger",
+          "workspace_migration_conflicts",
+          "workspace_migration_ledger_v2",
+          "workspace_migration_conflicts_v2"
+        ],
+        "scope": "scoped"
+      }
+    ],
+    "relatedFiles": [
+      {
+        "path": "packages/services/src/session/tasksDatabase/migrations.ts",
+        "bytes": 13433,
+        "sha256": "e61387fd6e1bb31464d10faf7f75b303e03c9dcca064b371669caad36f95e010"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/schema-v1.ts",
+        "bytes": 6774,
+        "sha256": "43b244bb84ce62170a017cca4c3ef1df6bec04e97855c9fd4d7f05999b1d0817"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/provider-selection-v2.ts",
+        "bytes": 4187,
+        "sha256": "bf0f05bdbd3d316ac42aa11d07055c93ddcf53d535f530d2f6cf94f4321ba8de"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/official-glm-selection-v3.ts",
+        "bytes": 2216,
+        "sha256": "a873c857d5dcd4e348599acf53bc155a7b414bea04ed5b0cc5a23e00781135e4"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/controller-remote-schema-v4.ts",
+        "bytes": 778,
+        "sha256": "2f25242d1e855665671eeaa9c83a9991e15becc25e570f2be4e82994bd0a647a"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/source-server-schema-v5.ts",
+        "bytes": 8913,
+        "sha256": "9772c7b7e317eed9b2987ba19376f2f148f4efdd848668c809375e7cbf4c8406"
+      },
+      {
+        "path": "packages/services/src/session/tasksDatabase/prepared.ts",
+        "bytes": 851,
+        "sha256": "a9f9577522bc6dc9075eab0417405025fd7496d15cc28d9f8f2cbc63ec7699f9"
+      },
+      {
+        "path": "packages/services/src/task-groups/migration-v6.ts",
+        "bytes": 402,
+        "sha256": "e72fc9d574933bca7fe8e1bfbdafaf28f905a33269ac1bab6f831fe6beecc47b"
+      }
+    ]
+  },
+  "sessionStore": {
+    "database": "db.sqlite (CLI session store)",
+    "migrationsFile": {
+      "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations.ts",
+      "bytes": 42823,
+      "sha256": "be6174379c5574680b8caf6bf64fdf6d994a587c70f41ee5943fc7f2e35305a4",
+      "appVersions": [
+        "0.11.0",
+        "0.13.0",
+        "0.14.0",
+        "0.15.0",
+        "0.15.2",
+        "0.16.5",
+        "0.16.9",
+        "0.17.1",
+        "0.17.3",
+        "0.2.0",
+        "0.7.0"
+      ]
+    },
+    "ids": [
+      "0001_base_session_store",
+      "0002_local_setting",
+      "0003_backfill_permission_local_setting",
+      "0004_session_target",
+      "0005_session_target_accounting",
+      "0006_input_history_attachments",
+      "0007_workflow_script_runtime",
+      "0008_workflow_definition_scope",
+      "0009_session_title_metadata",
+      "0010_usage_observability",
+      "0011_session_target_summary_title",
+      "0012_session_trace_id",
+      "0013_session_target_active_run_accounting",
+      "0014_message_part_sequence",
+      "0015_message_part_sequence_backfill_and_guard",
+      "0016_session_input_ledger",
+      "0017_session_input_start_now_delivery",
+      "0018_session_input_failed_status",
+      "0019_dwf_journal",
+      "0020_provider_model_selection",
+      "0021_official_glm_selection",
+      "0022_backfilled_session_reasoning",
+      "0023_session_soft_delete_outcome",
+      "0025_session_permanent_deletion",
+      "0026_dwf_run_parent_session_index",
+      "0027_session_owner_project_path"
+    ],
+    "versions": [
+      "0001",
+      "0002",
+      "0003",
+      "0004",
+      "0005",
+      "0006",
+      "0007",
+      "0008",
+      "0009",
+      "0010",
+      "0011",
+      "0012",
+      "0013",
+      "0014",
+      "0015",
+      "0016",
+      "0017",
+      "0018",
+      "0019",
+      "0020",
+      "0021",
+      "0022",
+      "0023",
+      "0025",
+      "0026",
+      "0027"
+    ],
+    "individualMigrationFiles": [
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0020-provider-model-selection.ts",
+        "bytes": 6561,
+        "sha256": "8ead411ce95836ad760f21005d12093085df79a24642b23dd049bfe88b4a09c4",
+        "version": "0020"
+      },
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0021-official-glm-selection.ts",
+        "bytes": 2253,
+        "sha256": "8ea6d89f17fe64cbca45a684a5e9e623f426230df133575de9a33647bad3640d",
+        "version": "0021"
+      },
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0022-backfilled-session-reasoning.ts",
+        "bytes": 4190,
+        "sha256": "49a0f6e82160bad598d624c38f1933febafc8e3a33b081ba5e251d1fb82d200b",
+        "version": "0022"
+      }
+    ],
+    "relatedFiles": [
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/migration-runner.ts",
+        "bytes": 9694,
+        "sha256": "69559eff1d2dd7d81cb0074e7551cef271b787b05c56665dedc362af68bb61c5"
+      },
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/schema.baseline.sql",
+        "bytes": 40683,
+        "sha256": "e5bb12b99f37fdd6a959a02822393c1ac650dd11884404ecd26a63b2dab22256",
+        "createTableStatements": 26
+      },
+      {
+        "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/sqlite-session-store.ts",
+        "bytes": 43360,
+        "sha256": "948c2d502b60324708dfeeae5f4c92b52def266efc65cefaa52aa7730713dbb4"
+      }
+    ]
+  },
+  "sharedSqliteMigrations": {
+    "directory": "packages/shared/src/sqlite-migrations",
+    "files": [
+      {
+        "path": "packages/shared/src/sqlite-migrations/backup-volumes.ts",
+        "bytes": 1307,
+        "sha256": "1cd5a34fb2150931e5bec0c1f59876ff310ea41153101e02df71483e4b957428"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/backup.ts",
+        "bytes": 5305,
+        "sha256": "5374178e0a85362a8bc0d83c6ca83a0d64419ec86ff415b568d60d150b12c27b"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/contract.example.ts",
+        "bytes": 594,
+        "sha256": "a48af875ae47661e94e1eef8fd659de498f826e537d5dafccaa2066c0a28e091"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/contract.ts",
+        "bytes": 3070,
+        "sha256": "b64544b5d9a4c4466f63da8bac1153acd0f2f9c64ed04451095df7da86fe23de"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/index.ts",
+        "bytes": 784,
+        "sha256": "fbde4778dd9f0c2daf22d9ec7c41ed6b7679b97cd49a9b1829e522fb64fb07f9"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/legacy.ts",
+        "bytes": 3588,
+        "sha256": "b25178c9780da88b578c23c40e5bc79ecd238e0eff2cecff7cfe2d2de07eecf6"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/module.ts",
+        "bytes": 395,
+        "sha256": "15c6b1e63b2acf35fb59cdc73188918be67cd415903607a7c2dc506495200618"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/restore.ts",
+        "bytes": 3024,
+        "sha256": "0671d2d705ebec27c57f0ebe1eb000989e7ebf8b67cfda26760d501368e0af27"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/runner.ts",
+        "bytes": 4932,
+        "sha256": "89c627ef9b56bf6a0f26597c0dca727c71188ae7a066295440bf3f177740014b"
+      },
+      {
+        "path": "packages/shared/src/sqlite-migrations/table-snapshot.ts",
+        "bytes": 4168,
+        "sha256": "a49f7fa3946d22a07aaa98f6e65309cad557dfeb90f79efafef5f21f830f5e29"
+      }
+    ]
+  },
+  "projectStorage": {
+    "directory": "packages/services/src/project-storage",
+    "files": [
+      {
+        "path": "packages/services/src/project-storage/default-workspace/migration.ts",
+        "bytes": 1522,
+        "sha256": "766bf9a77c6803747bf8fe515fcd300357ac12e043371cf39fdbcc5b0fd7f428"
+      },
+      {
+        "path": "packages/services/src/project-storage/migrate-projects.ts",
+        "bytes": 9092,
+        "sha256": "9b7442d60aadddf0a056c52c2b0423cfc09c80f491daabfc3a8b192f605101a2"
+      },
+      {
+        "path": "packages/services/src/project-storage/migration-order/migration.ts",
+        "bytes": 1754,
+        "sha256": "ca9cbb5b64d72cd6dfde54e2738b59f887bf2c3f26d8ded4b07f9aeecbab6b33"
+      },
+      {
+        "path": "packages/services/src/project-storage/migration-source-walk.ts",
+        "bytes": 2920,
+        "sha256": "72f2c5510523301a4881a238ab0e8cee4555854adefb57da5659373d9e27030c"
+      },
+      {
+        "path": "packages/services/src/project-storage/schema.baseline.sql",
+        "bytes": 10083,
+        "sha256": "5ce90bf8337c8897d5503d8b0ec5ad854c9f4d099273fcd4033a3b2bedc20efa",
+        "createTableStatements": 17
+      },
+      {
+        "path": "packages/services/src/project-storage/schema.ts",
+        "bytes": 5026,
+        "sha256": "bc671e951e4106d771417c7a57ba60fb3cfc329c13cbf87cbf8dd0663cc81aa0"
+      },
+      {
+        "path": "packages/services/src/project-storage/startup-entry.ts",
+        "bytes": 661,
+        "sha256": "bdf99e8796a0bee1adef2166bf7f18ba10a67411985728151e2e02634435041c"
+      },
+      {
+        "path": "packages/services/src/project-storage/startup-integrity.ts",
+        "bytes": 6210,
+        "sha256": "b302a5c0842e66a267a0dee757d3c60bd2e6321c9c2769480091362c4115e6de"
+      },
+      {
+        "path": "packages/services/src/project-storage/startup.ts",
+        "bytes": 7827,
+        "sha256": "79cb61f29c775d67d9b376191af83bbc931edb5637a96c36a5f470a55041fbe3"
+      },
+      {
+        "path": "packages/services/src/project-storage/task-index-file-recovery.ts",
+        "bytes": 13545,
+        "sha256": "8c40dd1c140a824ce86222020f14208009699bd984faae301b681f601ece0c41"
+      }
+    ]
+  },
+  "sqlFiles": [
+    {
+      "path": "apps/witcode-cli/packages/adapters/src/storage/session-store/schema.baseline.sql",
+      "bytes": 40683,
+      "sha256": "e5bb12b99f37fdd6a959a02822393c1ac650dd11884404ecd26a63b2dab22256",
+      "createTableStatements": 26
+    },
+    {
+      "path": "packages/services/src/project-storage/schema.baseline.sql",
+      "bytes": 10083,
+      "sha256": "5ce90bf8337c8897d5503d8b0ec5ad854c9f4d099273fcd4033a3b2bedc20efa",
+      "createTableStatements": 17
+    }
+  ],
+  "sourceFiles": [
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/migration-runner.ts",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations.ts",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0020-provider-model-selection.ts",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0021-official-glm-selection.ts",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/migrations/0022-backfilled-session-reasoning.ts",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/schema.baseline.sql",
+    "apps/witcode-cli/packages/adapters/src/storage/session-store/sqlite-session-store.ts",
+    "packages/services/src/project-storage/default-workspace/migration.ts",
+    "packages/services/src/project-storage/migrate-projects.ts",
+    "packages/services/src/project-storage/migration-order/migration.ts",
+    "packages/services/src/project-storage/migration-source-walk.ts",
+    "packages/services/src/project-storage/schema.baseline.sql",
+    "packages/services/src/project-storage/schema.ts",
+    "packages/services/src/project-storage/startup-entry.ts",
+    "packages/services/src/project-storage/startup-integrity.ts",
+    "packages/services/src/project-storage/startup.ts",
+    "packages/services/src/project-storage/task-index-file-recovery.ts",
+    "packages/services/src/session/tasksDatabase/controller-remote-schema-v4.ts",
+    "packages/services/src/session/tasksDatabase/migrations.ts",
+    "packages/services/src/session/tasksDatabase/official-glm-selection-v3.ts",
+    "packages/services/src/session/tasksDatabase/prepared.ts",
+    "packages/services/src/session/tasksDatabase/provider-selection-v2.ts",
+    "packages/services/src/session/tasksDatabase/schema-v1.ts",
+    "packages/services/src/session/tasksDatabase/source-server-schema-v5.ts",
+    "packages/services/src/task-groups/migration-v6.ts",
+    "packages/shared/src/sqlite-migrations/backup-volumes.ts",
+    "packages/shared/src/sqlite-migrations/backup.ts",
+    "packages/shared/src/sqlite-migrations/contract.example.ts",
+    "packages/shared/src/sqlite-migrations/contract.ts",
+    "packages/shared/src/sqlite-migrations/index.ts",
+    "packages/shared/src/sqlite-migrations/legacy.ts",
+    "packages/shared/src/sqlite-migrations/module.ts",
+    "packages/shared/src/sqlite-migrations/restore.ts",
+    "packages/shared/src/sqlite-migrations/runner.ts",
+    "packages/shared/src/sqlite-migrations/table-snapshot.ts"
+  ]
+}

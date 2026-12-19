@@ -1,0 +1,22 @@
+[package]
+name = "witcode-assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust prompt asset services: commands, skills, subagents, hooks, memory and output-style"
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock"] }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11.3"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }
+
+[dev-dependencies]
+tokio.workspace = true

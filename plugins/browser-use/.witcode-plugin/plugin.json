@@ -1,0 +1,8 @@
+{
+  "name": "browser-use",
+  "version": "0.5.3",
+  "description": "WitCode built-in Browser Use guidance for the native browser tools: open agent-owned tabs, navigate, inspect structured page snapshots, capture screenshots, and verify web pages and local development targets.",
+  "author": { "name": "WitCode" },
+  "license": "Apache-2.0",
+  "skills": "skills"
+}

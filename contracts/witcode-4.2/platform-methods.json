@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 1,
+  "interfaceName": "IPlatformService",
+  "sourceFile": "packages/shared/src/platform.ts",
+  "summary": {
+    "members": 160,
+    "required": 50,
+    "optional": 110,
+    "functions": 155,
+    "properties": 5
+  },
+  "members": [
+    {
+      "name": "acknowledgePostUpdateReleaseNotes",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1444
+    },
+    {
+      "name": "activateOrSetWorkspace",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ activated: boolean }>",
+      "line": 941
+    },
+    {
+      "name": "bindRemoteWorkspaceSessionContext",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<BindRemoteWorkspaceSessionContextResult>",
+      "line": 974
+    },
+    {
+      "name": "browserViewAttachGuest",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<BrowserGuestAttachResult>",
+      "line": 1318
+    },
+    {
+      "name": "browserViewCloseTab",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1333
+    },
+    {
+      "name": "browserViewDetachGuest",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<boolean>",
+      "line": 1330
+    },
+    {
+      "name": "browserViewEnsureResident",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1345
+    },
+    {
+      "name": "browserViewLoadUrl",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1309
+    },
+    {
+      "name": "browserViewPromoteDraftTabs",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<string[]>",
+      "line": 1339
+    },
+    {
+      "name": "browserViewReportResidency",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1336
+    },
+    {
+      "name": "browserViewRestoreTabs",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<BrowserViewRestoredTabShell[]>",
+      "line": 1348
+    },
+    {
+      "name": "browserViewScreenshotSurfaceReady",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1242
+    },
+    {
+      "name": "browserViewSuspendReady",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1342
+    },
+    {
+      "name": "browserViewUpdateViewport",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1353
+    },
+    {
+      "name": "canOpenCommunity",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<boolean>",
+      "line": 1046
+    },
+    {
+      "name": "canOpenLocalFiles",
+      "optional": true,
+      "isFunction": false,
+      "parameterCount": null,
+      "requiredParameterCount": null,
+      "hasRestParameter": false,
+      "returnType": "boolean",
+      "line": 852
+    },
+    {
+      "name": "canSelectFilePath",
+      "optional": true,
+      "isFunction": false,
+      "parameterCount": null,
+      "requiredParameterCount": null,
+      "hasRestParameter": false,
+      "returnType": "boolean",
+      "line": 855
+    },
+    {
+      "name": "cancelCuaPermissionOnboarding",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1059
+    },
+    {
+      "name": "cancelPendingRemoteConnection",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 971
+    },
+    {
+      "name": "cancelUpdateDownload",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1398
+    },
+    {
+      "name": "captureBrowserGuestPage",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<CaptureBrowserGuestPageResult>",
+      "line": 902
+    },
+    {
+      "name": "captureWindowScreenshot",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<WindowScreenshotResult | null>",
+      "line": 1306
+    },
+    {
+      "name": "clearEmbeddedBrowserData",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<EmbeddedBrowserDataClearResult>",
+      "line": 1364
+    },
+    {
+      "name": "clearEmbeddedBrowserSitePermissions",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<EmbeddedBrowserSitePermissionsSnapshot>",
+      "line": 1190
+    },
+    {
+      "name": "connectRemote",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 3,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string; reasonCode?: string; retryable?: boolean; sessionId?: string; /** 本次直接复用的在线连接目标，凭据不参与认证也不得持久化。 */ reusedConnectionTarget?: RemoteTarget; /** 安装/升级等待时由 Host 确认的实际连接线路。 */ profileId?: string; /** WSL 安装/升级等待使用本次已解析身份；预览失败也不能重新选择系统默认值。 */ resolvedWslTarget?: Required<WSLConnectOptions>; }>",
+      "line": 944
+    },
+    {
+      "name": "createLocalMediaPreviewUrl",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "string",
+      "line": 913
+    },
+    {
+      "name": "createTempTextAttachment",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<CreateTempTextAttachmentResult>",
+      "line": 919
+    },
+    {
+      "name": "disposeRemoteSession",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 996
+    },
+    {
+      "name": "downloadUpdate",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1395
+    },
+    {
+      "name": "executeDesktopCommand",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<unknown>",
+      "line": 1471
+    },
+    {
+      "name": "executePreinstalledToolsCommand",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 849
+    },
+    {
+      "name": "exportLogs",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; path?: string; error?: string }>",
+      "line": 1303
+    },
+    {
+      "name": "getApplicationIcon",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<ApplicationIconInfo | null>",
+      "line": 1029
+    },
+    {
+      "name": "getAutoUpdatePreferences",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ autoDownloadAndInstallUpdates: boolean; }>",
+      "line": 1404
+    },
+    {
+      "name": "getChromeExtensionBridgeStatus",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<ChromeExtensionBridgeStatus>",
+      "line": 1367
+    },
+    {
+      "name": "getCloseToTrayCapability",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<DesktopCloseToTrayCapability>",
+      "line": 1161
+    },
+    {
+      "name": "getDesktopSessionActivity",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ runningAgentSessionCount: number; }>",
+      "line": 1415
+    },
+    {
+      "name": "getDesktopWindowChromeState",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<DesktopWindowChromeState>",
+      "line": 1275
+    },
+    {
+      "name": "getDesktopZoomLevel",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<DesktopZoomState>",
+      "line": 1291
+    },
+    {
+      "name": "getDeviceId",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "string",
+      "line": 1491
+    },
+    {
+      "name": "getEmbeddedBrowserSitePermissions",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<EmbeddedBrowserSitePermissionsSnapshot>",
+      "line": 1184
+    },
+    {
+      "name": "getFileApplications",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<FileApplicationInfo[]>",
+      "line": 1453
+    },
+    {
+      "name": "getInstalledEditors",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<EditorInfo[]>",
+      "line": 1450
+    },
+    {
+      "name": "getPathForFile",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "string | null",
+      "line": 910
+    },
+    {
+      "name": "getPreinstalledToolsState",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<PreinstalledToolsState>",
+      "line": 848
+    },
+    {
+      "name": "getRendererActionTraceConfig",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<RendererActionTraceConfigV1>",
+      "line": 1114
+    },
+    {
+      "name": "getSystemLanguageTag",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<string | null>",
+      "line": 1438
+    },
+    {
+      "name": "getSystemLocale",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<Locale>",
+      "line": 1432
+    },
+    {
+      "name": "getUpdateState",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<UpdateStatePayload>",
+      "line": 1392
+    },
+    {
+      "name": "getWebRemoteControlStatus",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<WebRemoteControlStatus>",
+      "line": 987
+    },
+    {
+      "name": "getWindowControlsOverlayMetrics",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "WindowControlsOverlayMetrics | null",
+      "line": 1283
+    },
+    {
+      "name": "getWitCodeStdioTapDevState",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<WitCodeStdioTapDevState>",
+      "line": 1420
+    },
+    {
+      "name": "importChromeBrowserData",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<ChromeBrowserDataImportResult>",
+      "line": 1359
+    },
+    {
+      "name": "isDockerAvailable",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<boolean>",
+      "line": 999
+    },
+    {
+      "name": "isLocalDevelopmentRuntime",
+      "optional": true,
+      "isFunction": false,
+      "parameterCount": null,
+      "requiredParameterCount": null,
+      "hasRestParameter": false,
+      "returnType": "boolean",
+      "line": 1423
+    },
+    {
+      "name": "listDockerContainers",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<DockerContainerInfo[]>",
+      "line": 1005
+    },
+    {
+      "name": "listSSHConfigAliases",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<SSHConfigAliasOption[]>",
+      "line": 1008
+    },
+    {
+      "name": "listWSLDistros",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<WSLDistro[]>",
+      "line": 1002
+    },
+    {
+      "name": "loadMcpFromUserDirectory",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<LoadCliMcpFromUserDirectoryResult>",
+      "line": 1011
+    },
+    {
+      "name": "materializeWorkflowArtifactFile",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<MaterializeWorkflowArtifactFileResult>",
+      "line": 927
+    },
+    {
+      "name": "microphone",
+      "optional": true,
+      "isFunction": false,
+      "parameterCount": null,
+      "requiredParameterCount": null,
+      "hasRestParameter": false,
+      "returnType": "{ ensureAccess(): Promise<MicrophoneAccessResult>; /** macOS：重置 WitCode 自己的麦克风授权记录并重新请求；其他系统返回 failed */ resetAccess(): Promise<MicrophoneAccessResetResult>; openSettings(target: MicrophoneSettingsTarget): Promise<boolean>; }",
+      "line": 891
+    },
+    {
+      "name": "migrateLegacyCommonMcp",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<MigrateLegacyCommonMcpResult>",
+      "line": 1021
+    },
+    {
+      "name": "notifyRendererReady",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1088
+    },
+    {
+      "name": "notifyWebRemoteControlAuthStateChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 990
+    },
+    {
+      "name": "onAppControlNavigation",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1300
+    },
+    {
+      "name": "onApplicationLocaleChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1429
+    },
+    {
+      "name": "onBrowserViewCloseTab",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1244
+    },
+    {
+      "name": "onBrowserViewDownloadStarted",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1196
+    },
+    {
+      "name": "onBrowserViewOperation",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1211
+    },
+    {
+      "name": "onBrowserViewReady",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1199
+    },
+    {
+      "name": "onBrowserViewRestore",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1252
+    },
+    {
+      "name": "onBrowserViewScreenshotSurfacePrepare",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1232
+    },
+    {
+      "name": "onBrowserViewScreenshotSurfaceRelease",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1237
+    },
+    {
+      "name": "onBrowserViewSuspend",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1247
+    },
+    {
+      "name": "onBrowserViewViewportChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1227
+    },
+    {
+      "name": "onBrowserViewVisibility",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1214
+    },
+    {
+      "name": "onChromeExtensionBridgeStatusChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1370
+    },
+    {
+      "name": "onCloseActiveContextRequest",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1173
+    },
+    {
+      "name": "onDesktopWindowChromeStateChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1278
+    },
+    {
+      "name": "onDesktopZoomLevelChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1294
+    },
+    {
+      "name": "onEmbeddedBrowserPermissionPrompt",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1178
+    },
+    {
+      "name": "onExtensionNotificationClick",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1102
+    },
+    {
+      "name": "onFocusTab",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1167
+    },
+    {
+      "name": "onNewTab",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1170
+    },
+    {
+      "name": "onNewTask",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1257
+    },
+    {
+      "name": "onOAuthCallback",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1076
+    },
+    {
+      "name": "onOpenAttachmentPaths",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1269
+    },
+    {
+      "name": "onOpenBrowserUrl",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1176
+    },
+    {
+      "name": "onOpenFeedbackDialog",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1037
+    },
+    {
+      "name": "onOpenTicketsPanel",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1040
+    },
+    {
+      "name": "onOpenWorkspace",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1260
+    },
+    {
+      "name": "onOpenWorkspacePath",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1263
+    },
+    {
+      "name": "onPaymentCallback",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1082
+    },
+    {
+      "name": "onPostUpdateReleaseNotes",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1441
+    },
+    {
+      "name": "onPreinstalledToolsState",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 850
+    },
+    {
+      "name": "onRemoteConnectionLog",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 932
+    },
+    {
+      "name": "onRemoteSessionClosed",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 935
+    },
+    {
+      "name": "onRemoteSessionReconnected",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 938
+    },
+    {
+      "name": "onRendererActionTraceConfigChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1116
+    },
+    {
+      "name": "onSettingsChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1426
+    },
+    {
+      "name": "onShareImport",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1085
+    },
+    {
+      "name": "onTaskNotificationClick",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1297
+    },
+    {
+      "name": "onUpdateCheckResult",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1386
+    },
+    {
+      "name": "onUpdateReady",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1383
+    },
+    {
+      "name": "onUpdateStateChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1389
+    },
+    {
+      "name": "onWebRemoteControlReconnectWorkspace",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1136
+    },
+    {
+      "name": "onWebRemoteControlRendererAction",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1143
+    },
+    {
+      "name": "onWebRemoteControlStatusChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 993
+    },
+    {
+      "name": "onWindowControlsOverlayChanged",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1286
+    },
+    {
+      "name": "onWindowFullscreenChanged",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "() => void",
+      "line": 1272
+    },
+    {
+      "name": "openBrowserExtensionsPage",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<BrowserExtensionsPageOpenResult>",
+      "line": 1378
+    },
+    {
+      "name": "openChromeExtensionDirectory",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<ChromeExtensionDirectoryOpenResult>",
+      "line": 1375
+    },
+    {
+      "name": "openCommunity",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1043
+    },
+    {
+      "name": "openCuaPermissionOnboarding",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<CuaAccessibilitySettingsResult>",
+      "line": 1055
+    },
+    {
+      "name": "openExternal",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1026
+    },
+    {
+      "name": "openExternalFile",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string }>",
+      "line": 1052
+    },
+    {
+      "name": "openFeedback",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1034
+    },
+    {
+      "name": "openFileWithApplication",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 2,
+      "requiredParameterCount": 2,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string }>",
+      "line": 1456
+    },
+    {
+      "name": "openInEditor",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 3,
+      "requiredParameterCount": 2,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string }>",
+      "line": 1462
+    },
+    {
+      "name": "openInFileManager",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string }>",
+      "line": 1049
+    },
+    {
+      "name": "openUpdateStatusWindow",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1401
+    },
+    {
+      "name": "pluginSandbox",
+      "optional": true,
+      "isFunction": false,
+      "parameterCount": null,
+      "requiredParameterCount": null,
+      "hasRestParameter": false,
+      "returnType": "PluginSandboxPlatformPort",
+      "line": 861
+    },
+    {
+      "name": "prepareCuaHelperPermissionDrag",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<PrepareCuaHelperPermissionDragResult>",
+      "line": 1065
+    },
+    {
+      "name": "printPageToPdf",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<PrintPageToPdfResult>",
+      "line": 885
+    },
+    {
+      "name": "quitAndInstallUpdate",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1447
+    },
+    {
+      "name": "registerOAuthState",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1070
+    },
+    {
+      "name": "reportArmsCustomEvent",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1111
+    },
+    {
+      "name": "reportLocalTtftBatch",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1121
+    },
+    {
+      "name": "reportRendererActionTraceBatch",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1120
+    },
+    {
+      "name": "reportRendererHeapSample",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1127
+    },
+    {
+      "name": "reportTelemetryEvent",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1108
+    },
+    {
+      "name": "requestSourceSettingsAttachment",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ attachmentId: string }>",
+      "line": 968
+    },
+    {
+      "name": "resetEmbeddedBrowserSitePermission",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<EmbeddedBrowserSitePermissionsSnapshot>",
+      "line": 1192
+    },
+    {
+      "name": "resolveBrowserPreviewSource",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<string | null>",
+      "line": 1315
+    },
+    {
+      "name": "resolveEmbeddedBrowserPermissionPrompt",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1182
+    },
+    {
+      "name": "saveFile",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<SaveFileResult>",
+      "line": 879
+    },
+    {
+      "name": "saveMcpToUserDirectory",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<{ success: boolean; error?: string }>",
+      "line": 1016
+    },
+    {
+      "name": "selectDirectories",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<string[]>",
+      "line": 870
+    },
+    {
+      "name": "selectDirectory",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<string | null>",
+      "line": 864
+    },
+    {
+      "name": "selectFile",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<string | null>",
+      "line": 873
+    },
+    {
+      "name": "selectFiles",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<string[]>",
+      "line": 876
+    },
+    {
+      "name": "setApplicationLocale",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1474
+    },
+    {
+      "name": "setAutoDownloadAndInstallUpdates",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1409
+    },
+    {
+      "name": "setEmbeddedBrowserSitePermission",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<EmbeddedBrowserSitePermissionsSnapshot>",
+      "line": 1186
+    },
+    {
+      "name": "setReplyLanguage",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1480
+    },
+    {
+      "name": "setShortcutRecordingActive",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1164
+    },
+    {
+      "name": "setTitleBarTheme",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1483
+    },
+    {
+      "name": "showExtensionNotification",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<NotificationsShowResult>",
+      "line": 1097
+    },
+    {
+      "name": "showTaskNotification",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1091
+    },
+    {
+      "name": "skipUpdateVersion",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 1412
+    },
+    {
+      "name": "startCuaHelperPermissionDrag",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1067
+    },
+    {
+      "name": "startWebRemoteControl",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<WebRemoteControlStartOperationResult>",
+      "line": 979
+    },
+    {
+      "name": "stopWebRemoteControl",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 0,
+      "requiredParameterCount": 0,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 984
+    },
+    {
+      "name": "syncActiveTaskSession",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1152
+    },
+    {
+      "name": "syncAppSettings",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1155
+    },
+    {
+      "name": "syncTelemetryContext",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1105
+    },
+    {
+      "name": "syncWebRemoteControlWorkspaces",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1133
+    },
+    {
+      "name": "syncWindowTabs",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1130
+    },
+    {
+      "name": "syncWindowUnreadCount",
+      "optional": false,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "void",
+      "line": 1150
+    },
+    {
+      "name": "updateDataBaseDir",
+      "optional": true,
+      "isFunction": true,
+      "parameterCount": 1,
+      "requiredParameterCount": 1,
+      "hasRestParameter": false,
+      "returnType": "Promise<void>",
+      "line": 867
+    }
+  ]
+}

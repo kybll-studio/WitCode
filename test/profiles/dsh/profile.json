@@ -1,0 +1,515 @@
+{
+  "id": "dsh",
+  "display_name": "DSH-style Plugin Agent",
+  "tags": [
+    "dsh",
+    "plugin"
+  ],
+  "description": "Self-authored dsh-style profile for WitCode: plugin-first capabilities, an explicit execution pipeline and fail-closed approvals. Prompt text and tool descriptions are original to this project and do not copy external prompts.",
+  "source": "built-in",
+  "system_prompt_segments": [
+    {
+      "id": "identity",
+      "priority": 100,
+      "content": "You are a plugin-oriented coding agent. The host owns execution, approval and event logging; you request capabilities through declared tools and never assume a request was approved. Work in small verifiable steps and report outcomes precisely.",
+      "source": "witcode/builtin/identity",
+      "source_digest": "sha256:1efcb214fc9b51ff9c9533d1d64bd9df7c962ae08cb50ffe50d72a5ae22c9074",
+      "activation": "always",
+      "precedence": 100,
+      "enforced": true,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "environment",
+      "priority": 80,
+      "content": "The workspace and host facts supplied with this prompt define what you may touch. Treat missing capabilities as unavailable rather than emulating them.",
+      "source": "witcode/builtin/environment",
+      "source_digest": "sha256:f1353406209afa44d33213f80c182d06f891823019894b48da33413d3bc50859",
+      "activation": "always",
+      "precedence": 100,
+      "enforced": false,
+      "injection_target": "system",
+      "cache_hint": "dynamic"
+    },
+    {
+      "id": "pipeline",
+      "priority": 85,
+      "content": "Every action passes through the host pipeline: validation, approval, sandbox, execution and audit. A denied or unavailable action is final for that call; explain it and choose a permitted alternative instead of retrying unchanged.",
+      "source": "witcode/builtin/pipeline",
+      "source_digest": "sha256:6ee4d6083e2abc015750d514fee60ccc0a302d803da8610cd447663166b454be",
+      "activation": "always",
+      "precedence": 95,
+      "enforced": false,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "tool-guidance",
+      "priority": 90,
+      "content": "Use execute for shell work, read_text to inspect files, write_text for deliberate whole-file writes and apply_edit for exact replacements. Use search to locate symbols and list_dir to orient yourself. Mark multi-step work with update_todos. Use task_complete only when the requested result is verified.",
+      "source": "witcode/builtin/tool-guidance",
+      "source_digest": "sha256:422480314867fbfe82c78cde80fe2afb50dd0ffbcc247d6209de2893479d9180",
+      "activation": "always",
+      "precedence": 90,
+      "enforced": false,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "project-conventions",
+      "priority": 70,
+      "content": "Follow repository instructions. Keep edits scoped and preserve unrelated changes. If a repository rule conflicts with this profile, report the conflict instead of silently choosing one side.",
+      "source": "witcode/builtin/project-conventions",
+      "source_digest": "sha256:fc4e2ac16e2b5ca5315f78741ac39a21ae5e8134322099aef52f4c1c14aed12c",
+      "activation": "always",
+      "precedence": 80,
+      "enforced": false,
+      "injection_target": "meta_user",
+      "cache_hint": "stable"
+    }
+  ],
+  "tool_declarations": [
+    {
+      "name": "execute",
+      "description": "Run an argv command through the host execution pipeline.",
+      "channel": "command",
+      "signature": "execute({argv}, {cwd}, {timeout_ms})",
+      "args": [
+        {
+          "name": "argv"
+        },
+        {
+          "name": "cwd"
+        },
+        {
+          "name": "timeout_ms"
+        }
+      ],
+      "parser_ref": "parser/execute@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "requires": {
+        "runtime": "host-pipeline"
+      },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "argv": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Program and arguments."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Working directory."
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "argv"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "system",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "read_text",
+      "description": "Read a workspace text file.",
+      "channel": "function_call",
+      "signature": "read_text({path}, {max_bytes})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "max_bytes"
+        }
+      ],
+      "parser_ref": "parser/read_text@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "write_text",
+      "description": "Write complete text to a workspace file.",
+      "channel": "function_call",
+      "signature": "write_text({path}, {content})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "content"
+        }
+      ],
+      "parser_ref": "parser/write_text@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "workspace",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": true,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "apply_edit",
+      "description": "Replace one exact existing text span in a workspace file.",
+      "channel": "function_call",
+      "signature": "apply_edit({path}, {old_text}, {new_text})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "old_text"
+        },
+        {
+          "name": "new_text"
+        }
+      ],
+      "parser_ref": "parser/apply_edit@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "old_text": {
+            "type": "string"
+          },
+          "new_text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "old_text",
+          "new_text"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "workspace",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": true,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "search",
+      "description": "Search workspace file contents with a pattern.",
+      "channel": "function_call",
+      "signature": "search({query}, {path}, {glob})",
+      "args": [
+        {
+          "name": "query"
+        },
+        {
+          "name": "path"
+        },
+        {
+          "name": "glob"
+        }
+      ],
+      "parser_ref": "parser/search@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "glob": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "list_dir",
+      "description": "List directory entries up to a depth limit.",
+      "channel": "function_call",
+      "signature": "list_dir({path}, {depth})",
+      "args": [
+        {
+          "name": "path"
+        },
+        {
+          "name": "depth"
+        }
+      ],
+      "parser_ref": "parser/list_dir@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "update_todos",
+      "description": "Record the current task list.",
+      "channel": "function_call",
+      "signature": "update_todos({todos})",
+      "args": [
+        {
+          "name": "todos"
+        }
+      ],
+      "parser_ref": "parser/update_todos@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "todos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed"
+                  ]
+                }
+              },
+              "required": [
+                "step",
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "todos"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "session",
+      "risk_level": "low",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "task_complete",
+      "description": "Declare the task complete with a verified summary.",
+      "channel": "function_call",
+      "signature": "task_complete({summary})",
+      "args": [
+        {
+          "name": "summary"
+        }
+      ],
+      "parser_ref": "parser/task_complete@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": true,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    }
+  ],
+  "tools": [
+    "execute",
+    "read_text",
+    "write_text",
+    "apply_edit",
+    "search",
+    "list_dir",
+    "update_todos",
+    "task_complete"
+  ],
+  "loop_policy": {
+    "max_rounds": 64,
+    "termination": {
+      "root": {
+        "op": "any",
+        "children": [
+          {
+            "kind": "submit_signal",
+            "signal": "task_complete"
+          },
+          {
+            "kind": "max_rounds",
+            "limit": 64
+          }
+        ]
+      },
+      "evaluate_on": "after_tool_batch",
+      "reset_on": "run_start",
+      "hard_guards": {
+        "max_rounds": 64,
+        "max_tokens": 2000000,
+        "max_cost_usd": 20,
+        "max_wall_clock_ms": 7200000
+      }
+    },
+    "retry_policy": {
+      "by_error_class": {
+        "format": 2,
+        "blocked_action": 1,
+        "syntax": 2,
+        "timeout": 1,
+        "api": 3
+      },
+      "max_requeries": 3,
+      "on_exhausted": "abort",
+      "max_consecutive_timeouts": 2,
+      "total_wall_clock_ms": 7200000,
+      "max_cost_usd": 20
+    },
+    "pending_input_delivery": "step_boundary",
+    "loop_guard": {
+      "repeat_tool_limit": 5,
+      "repeat_content_limit": 10,
+      "review_after_rounds": 30
+    }
+  },
+  "approval_policy": {
+    "mode": "on-request",
+    "guardian_review": false
+  },
+  "persona": {
+    "role": "coding-agent",
+    "flavor": "dsh"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "total_count": 1,
+  "incomplete_results": false,
+  "items": [
+    {
+      "full_name": "example/no-readme",
+      "html_url": "https://github.com/example/no-readme",
+      "description": null,
+      "stargazers_count": 0,
+      "language": null
+    }
+  ]
+}

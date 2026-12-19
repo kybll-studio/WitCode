@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- 底色：满版圆角底板（1024×1024），沿对角线 蓝 → 青 → 绿 → 黄 → 橙。 -->
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5486C4"/>
+      <stop offset="0.24" stop-color="#6AA9CC"/>
+      <stop offset="0.42" stop-color="#7FC2C4"/>
+      <stop offset="0.58" stop-color="#98CFBA"/>
+      <stop offset="0.74" stop-color="#D2D898"/>
+      <stop offset="0.86" stop-color="#FDA034"/>
+      <stop offset="1" stop-color="#FF7C1F"/>
+    </linearGradient>
+
+    <radialGradient id="bgOrange" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(900 980) scale(720 680)">
+      <stop offset="0" stop-color="#FF7A1D" stop-opacity="1"/>
+      <stop offset="0.52" stop-color="#FF8524" stop-opacity="0.88"/>
+      <stop offset="0.8" stop-color="#FF9F30" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFB44A" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bgBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(60 50) scale(600 560)">
+      <stop offset="0" stop-color="#588AC6" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#588AC6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#588AC6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bgMint" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(1024 180) scale(380 400)">
+      <stop offset="0" stop-color="#BFE3B3" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#BFE3B3" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bgCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(40 1024) scale(380 380)">
+      <stop offset="0" stop-color="#8FC8BE" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#8FC8BE" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- W 周围的大面积柔光 -->
+    <radialGradient id="softLight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(512 512) scale(400 400)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- W 内芯：半透明白，透出底色 -->
+    <linearGradient id="wInner" x1="122" y1="218" x2="902" y2="806" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.76"/>
+      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.70"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.70"/>
+    </linearGradient>
+
+    <!-- 只保留笔画外圈的亮边。W 路径左右镜像，包络中心 (512, 512)。 -->
+    <mask id="wRingMask" maskUnits="userSpaceOnUse" x="40" y="120" width="944" height="784">
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288" fill="none" stroke="#FFFFFF"
+            stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288" fill="none" stroke="#000000"
+            stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+
+    <filter id="farGlow" x="-55%" y="-55%" width="210%" height="210%">
+      <feGaussianBlur stdDeviation="26.5"/>
+    </filter>
+    <filter id="midGlow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+
+    <clipPath id="iconClip">
+      <rect x="0" y="0" width="1024" height="1024" rx="208"/>
+    </clipPath>
+  </defs>
+
+  <!-- 图标本体：满版 1024×1024 圆角底板，四角透明，边线贴合画布四边。 -->
+  <g clip-path="url(#iconClip)">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bgBase)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bgOrange)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bgBlue)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bgMint)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#bgCyan)"/>
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#softLight)"/>
+
+    <!-- 字母 W：左右翼对称，峰点 x=512，像素包络中心 (512, 512)。 -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288"
+            stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="228" filter="url(#farGlow)"/>
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288"
+            stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="160" filter="url(#midGlow)"/>
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288"
+            stroke="url(#wInner)" stroke-width="140"/>
+      <path d="M192 288 L342 736 L512 320 L682 736 L832 288"
+            stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="140" mask="url(#wRingMask)"/>
+    </g>
+  </g>
+
+  <!-- 方块边缘一圈极淡高光，描边完整落在 0–1024 画布内。 -->
+  <rect x="1.65" y="1.65" width="1020.7" height="1020.7" rx="206.35"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="3.3"/>
+</svg>

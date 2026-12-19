@@ -1,0 +1,21 @@
+[package]
+name = "witcode-sync"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust sync services: mcp-sync, plugin-sync, skill-sync, settings-sync, user-config-sync and device-sync-state channels"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.11.3"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid = { version = "1.29.3", features = ["v4"] }
+witcode-assets = { path = "../witcode-assets" }
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-settings = { path = "../witcode-settings" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }

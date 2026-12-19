@@ -1,0 +1,32 @@
+[package]
+name = "witcode-oauth"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "WitCode v4.2.0 native Rust cloud compatibility services: oauth, coding-plan-subscription and bots channel handlers"
+
+[dependencies]
+base64 = "0.22.1"
+reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls", "socks"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11.3"
+thiserror = { workspace = true }
+tokio = { version = "1.54.1", features = [
+    "rt",
+    "rt-multi-thread",
+    "sync",
+    "time",
+    "macros",
+    "net",
+    "io-util",
+    "fs",
+] }
+tracing = { workspace = true }
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+witcode-rpc = { path = "../witcode-rpc" }
+witcode-shared = { path = "../witcode-shared" }
+witcode-storage = { path = "../witcode-storage" }

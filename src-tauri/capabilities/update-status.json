@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "update-status-window",
+  "description": "Minimal capability for the standalone update status window: platform bridge (update state/preferences) and closing itself",
+  "windows": ["update-status"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-close",
+    "allow-witcode-platform-call",
+    "allow-witcode-platform-subscribe",
+    "allow-witcode-platform-unsubscribe"
+  ]
+}

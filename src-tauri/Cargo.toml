@@ -1,0 +1,61 @@
+[package]
+name = "witcode-desktop"
+version = "1.0.0"
+description = "WitCode desktop shell (Tauri 2)"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+
+[lib]
+name = "witcode_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable"] }
+# Must stay the first registered plugin in `lib.rs`: a second launch focuses the
+# running instance (the process stays alive in the tray after close).
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync"] }
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+opener = "0.9"
+sys-locale = "0.3"
+velopack = "1.2.161"
+witcode-host = { path = "../crates/witcode-host" }
+witcode-extensions = { path = "../crates/witcode-extensions" }
+witcode-rpc = { path = "../crates/witcode-rpc" }
+witcode-shared = { path = "../crates/witcode-shared" }
+witcode-agent-service = { path = "../crates/witcode-agent-service" }
+witcode-task-service = { path = "../crates/witcode-task-service" }
+witcode-browser = { path = "../crates/witcode-browser" }
+witcode-browser-webview2 = { path = "../crates/witcode-browser-webview2" }
+witcode-remote = { path = "../crates/witcode-remote" }
+witcode-remote-host = { path = "../crates/witcode-remote-host" }
+witcode-web-remote = { path = "../crates/witcode-web-remote" }
+witcode-preinstalled = { path = "../crates/witcode-preinstalled" }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[target.'cfg(windows)'.dependencies]
+# Windows-only close-to-tray: enable Tauri's built-in tray API (no external crate).
+tauri = { version = "2", features = ["tray-icon"] }
+windows-version = "0.1"
+# G8 Phase B0 spike: direct WebView2 COM access (matches wry/tauri lock versions).
+webview2-com = "0.39"
+windows-core = "0.62"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_DataExchange", "Win32_System_Diagnostics_ToolHelp", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+# Keep this crate standalone: do not get absorbed into an ancestor workspace.
+[workspace]
+
+# Disk budget: line-table-only debug info keeps test PDBs small.
+[profile.dev]
+debug = 1

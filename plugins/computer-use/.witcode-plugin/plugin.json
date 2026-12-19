@@ -1,0 +1,8 @@
+{
+  "name": "computer-use",
+  "version": "0.6.6",
+  "description": "WitCode built-in Computer Use: guidance and client SDK for operating native desktop apps with mouse, keyboard and accessibility controls through a WitCode CUA runtime bridge.",
+  "author": { "name": "WitCode" },
+  "license": "Apache-2.0",
+  "skills": "skills"
+}

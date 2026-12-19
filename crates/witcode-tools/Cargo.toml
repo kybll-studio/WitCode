@@ -1,0 +1,25 @@
+[package]
+name = "witcode-tools"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "WitCode v4.2.0 native Rust permission/approval engine and built-in tools (ported from zai-org/ZCode, Apache-2.0)"
+
+[dependencies]
+async-trait = "0.1.92"
+chrono = { version = "0.4.45", features = ["serde"] }
+regex = "1.13.2"
+reqwest = { version = "0.12.28", default-features = false, features = ["rustls-tls", "stream"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.11.3"
+similar = "3.2.1"
+tokio = { version = "1.54.1", features = ["io-util", "macros", "process", "rt", "sync", "time"] }
+unicode-normalization = "0.1.26"
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["serde", "v4"] }
+witcode-shared = { path = "../witcode-shared" }
+
+[dev-dependencies]
+tempfile = "3.27.0"

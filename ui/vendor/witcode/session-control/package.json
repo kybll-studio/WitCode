@@ -1,0 +1,18 @@
+{
+  "name": "@witcode/session-control",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#session-control/*": "./src/*.ts"
+  },
+  "exports": {
+    "./contracts": "./src/contract.ts",
+    "./cli": "./src/application/cli/index.ts",
+    "./app": "./src/application/app/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.5"
+  }
+}

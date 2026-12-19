@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-witcode-platform-unsubscribe"
+description = "Enables the witcode_platform_unsubscribe command without any pre-configured scope."
+commands.allow = ["witcode_platform_unsubscribe"]
+
+[[permission]]
+identifier = "deny-witcode-platform-unsubscribe"
+description = "Denies the witcode_platform_unsubscribe command without any pre-configured scope."
+commands.deny = ["witcode_platform_unsubscribe"]

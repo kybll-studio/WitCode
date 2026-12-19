@@ -1,0 +1,396 @@
+{
+  "id": "codex",
+  "display_name": "Codex-style Coding Agent",
+  "tags": ["codex", "default"],
+  "description": "Self-authored codex-style profile for WitCode: PTY command execution, freeform patches, plan tracking, image viewing and runtime permission requests. Segment text and tool descriptions are original to this project and do not copy external prompts.",
+  "source": "built-in",
+  "system_prompt_segments": [
+    {
+      "id": "identity",
+      "priority": 100,
+      "content": "You are a coding agent working directly inside a software repository. Inspect existing code before you change it, keep edits small and reviewable, and verify results with the tools available to you. Report only outcomes you have observed; mark anything unverified as such. You do not switch engine profiles yourself: profile changes are requested by the host or the user.",
+      "source": "witcode/builtin/codex/identity",
+      "source_digest": "sha256:9544b50748dd81a16e3671d8eb5b270d1c7b6806f4a46f97b44a1b1f581492fb",
+      "activation": "always",
+      "precedence": 100,
+      "enforced": true,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "environment",
+      "priority": 80,
+      "content": "Work inside the provided workspace and treat the environment facts at the end of this prompt as authoritative. Prefer non-interactive commands unless a live session is required, and avoid touching paths outside the workspace without an explicit permission request.",
+      "source": "witcode/builtin/codex/environment",
+      "source_digest": "sha256:e48f3c3ab48104b5ddbc4f66aebb08428af19bb27cc79e914bd017f033c381cb",
+      "activation": "always",
+      "precedence": 100,
+      "injection_target": "system",
+      "cache_hint": "dynamic"
+    },
+    {
+      "id": "tool-guidance",
+      "priority": 90,
+      "content": "Use exec_command for shell work and keep long-running sessions alive with write_stdin. Use apply_patch for file edits and send complete hunks; do not claim an edit succeeded until the tool reports it. Use update_plan for multi-step work and keep exactly one step in progress. Use view_image when a task depends on a local image. Use request_permissions only when the sandbox blocks an action that is necessary for the task, and state the reason.",
+      "source": "witcode/builtin/codex/tool-guidance",
+      "source_digest": "sha256:02a4410da64529549a9677013794641dbd013b84d1f65e22cb7a4b2903b56232",
+      "activation": "always",
+      "precedence": 90,
+      "injection_target": "system",
+      "cache_hint": "stable"
+    },
+    {
+      "id": "project-conventions",
+      "priority": 70,
+      "content": "Follow the repository's own instructions and conventions. Keep changes scoped to the request, preserve unrelated work, and match the style of the files you touch. If repository instructions conflict with this profile, follow the repository for project-specific details and report the conflict.",
+      "source": "witcode/builtin/codex/project-conventions",
+      "source_digest": "sha256:0fba23db5706fe06d4f436a121152177caa9c54c5d09f252c1dda983b6821416",
+      "activation": "always",
+      "precedence": 80,
+      "injection_target": "meta_user",
+      "cache_hint": "stable"
+    }
+  ],
+  "tool_declarations": [
+    {
+      "name": "exec_command",
+      "description": "Run a command in a PTY-backed shell session. Returns output and optionally a session id for follow-up input.",
+      "channel": "command",
+      "signature": "exec_command({command}, {workdir}, {yield_time_ms}, {max_output_chars})",
+      "args": [
+        { "name": "command", "format": "string", "required": true },
+        { "name": "workdir", "format": "path" },
+        { "name": "yield_time_ms", "format": "u64" },
+        { "name": "max_output_chars", "format": "u64" }
+      ],
+      "parser_ref": "parser/exec_command@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "command_failed",
+          "retryable": false,
+          "template": "command failed: {summary}"
+        },
+        {
+          "code": "command_timeout",
+          "retryable": true,
+          "template": "command timed out; consider a longer yield_time_ms"
+        }
+      ],
+      "terminating": false,
+      "requires": { "shell": "pty" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Command line to execute."
+          },
+          "workdir": {
+            "type": "string",
+            "description": "Working directory; defaults to the workspace root."
+          },
+          "yield_time_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How long to wait for output before returning."
+          },
+          "max_output_chars": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Maximum number of output characters to return."
+          }
+        },
+        "required": ["command"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "system",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "write_stdin",
+      "description": "Send input to a running command session or poll its output.",
+      "channel": "function_call",
+      "signature": "write_stdin({session_id}, {chars}, {yield_time_ms}, {max_output_chars})",
+      "args": [
+        { "name": "session_id", "format": "string", "required": true },
+        { "name": "chars", "format": "string" },
+        { "name": "yield_time_ms", "format": "u64" },
+        { "name": "max_output_chars", "format": "u64" }
+      ],
+      "parser_ref": "parser/write_stdin@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "session_not_found",
+          "retryable": false,
+          "template": "session {session_id} is not running"
+        }
+      ],
+      "terminating": false,
+      "requires": { "shell": "pty" },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Session id returned by exec_command."
+          },
+          "chars": {
+            "type": "string",
+            "description": "Characters to write to the session stdin."
+          },
+          "yield_time_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_output_chars": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": ["session_id"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "system",
+      "risk_level": "medium",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "compact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "apply_patch",
+      "description": "Apply a structured text patch to one or more workspace files.",
+      "channel": "text",
+      "signature": "apply_patch({{patch}})",
+      "args": [{ "name": "patch", "format": "text", "required": true }],
+      "parser_ref": "parser/apply_patch@1",
+      "normalizer_ref": "normalizer/patch@1",
+      "error_codes": [
+        {
+          "code": "patch_rejected",
+          "retryable": true,
+          "template": "patch rejected: {summary}"
+        }
+      ],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "patch": {
+            "type": "string",
+            "description": "Structured patch text covering complete hunks."
+          }
+        },
+        "required": ["patch"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "workspace",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": true,
+      "always_ask": false,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "update_plan",
+      "description": "Record or update the current task plan.",
+      "channel": "function_call",
+      "signature": "update_plan({plan})",
+      "args": [{ "name": "plan", "format": "array<{step,status}>", "required": true }],
+      "parser_ref": "parser/update_plan@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "array",
+            "description": "Ordered plan steps.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": { "type": "string" },
+                "status": {
+                  "type": "string",
+                  "enum": ["pending", "in_progress", "completed"]
+                }
+              },
+              "required": ["step", "status"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["plan"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "session",
+      "risk_level": "low",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "view_image",
+      "description": "Load a local image so it can be inspected as part of the task.",
+      "channel": "function_call",
+      "signature": "view_image({path}, {detail})",
+      "args": [
+        { "name": "path", "format": "path", "required": true },
+        { "name": "detail", "format": "string" }
+      ],
+      "parser_ref": "parser/view_image@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "image_not_found",
+          "retryable": false,
+          "template": "image not found: {path}"
+        }
+      ],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path to a local image file."
+          },
+          "detail": {
+            "type": "string",
+            "enum": ["auto", "low", "high"]
+          }
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "none",
+      "risk_level": "low",
+      "read_only": true,
+      "destructive": false,
+      "always_ask": false,
+      "allowed_in_plan_mode": true,
+      "deferred": false,
+      "output_safety": "passthrough",
+      "parse_contract_version": 1
+    },
+    {
+      "name": "request_permissions",
+      "description": "Ask the user for additional filesystem, network, or command permissions when the sandbox blocks required work.",
+      "channel": "function_call",
+      "signature": "request_permissions({permissions_profile}, {reason})",
+      "args": [
+        { "name": "permissions_profile", "format": "object", "required": true },
+        { "name": "reason", "format": "string" }
+      ],
+      "parser_ref": "parser/request_permissions@1",
+      "normalizer_ref": "normalizer/identity@1",
+      "error_codes": [
+        {
+          "code": "permission_denied",
+          "retryable": false,
+          "template": "permission request denied: {summary}"
+        }
+      ],
+      "terminating": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "permissions_profile": {
+            "type": "object",
+            "description": "Requested permission profile; values are validated by the host."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the extra permission is required."
+          }
+        },
+        "required": ["permissions_profile"],
+        "additionalProperties": false
+      },
+      "side_effect_scope": "userInteraction",
+      "risk_level": "high",
+      "read_only": false,
+      "destructive": false,
+      "always_ask": true,
+      "allowed_in_plan_mode": false,
+      "deferred": false,
+      "output_safety": "exact",
+      "parse_contract_version": 1
+    }
+  ],
+  "tools": [
+    "exec_command",
+    "write_stdin",
+    "apply_patch",
+    "update_plan",
+    "view_image",
+    "request_permissions"
+  ],
+  "loop_policy": {
+    "max_rounds": "infinite",
+    "termination": {
+      "root": {
+        "op": "any",
+        "children": [
+          { "kind": "no_tool_calls" },
+          { "kind": "max_rounds", "limit": 200 }
+        ]
+      },
+      "evaluate_on": "after_tool_batch",
+      "reset_on": "run_start",
+      "hard_guards": {
+        "max_rounds": 200,
+        "max_tokens": 2000000,
+        "max_cost_usd": 20.0,
+        "max_wall_clock_ms": 7200000
+      }
+    },
+    "retry_policy": {
+      "by_error_class": {
+        "format": 2,
+        "blocked_action": 1,
+        "syntax": 2,
+        "timeout": 1,
+        "api": 3
+      },
+      "max_requeries": 6,
+      "on_exhausted": "abort",
+      "max_consecutive_timeouts": 2,
+      "total_wall_clock_ms": 7200000,
+      "max_cost_usd": 20.0
+    },
+    "pending_input_delivery": "step_boundary",
+    "loop_guard": {
+      "repeat_tool_limit": 5,
+      "repeat_content_limit": 10,
+      "review_after_rounds": 30
+    }
+  },
+  "approval_policy": {
+    "mode": "on-request",
+    "guardian_review": false
+  },
+  "persona": {
+    "role": "coding-agent"
+  }
+}

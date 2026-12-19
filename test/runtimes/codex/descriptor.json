@@ -1,0 +1,50 @@
+{
+  "id": "codex",
+  "display_name": "Codex CLI",
+  "tags": ["external", "cli", "openai"],
+  "detect": {
+    "process_names": ["codex"],
+    "env_hint": "CODEX_HOME"
+  },
+  "launch": {
+    "argv": ["codex"],
+    "cwd": "workspace"
+  },
+  "resume": {
+    "kind": "id",
+    "argv_template": ["codex", "resume", "{session_ref}"]
+  },
+  "state_sources": ["osc", "screen", "process"],
+  "screen_manifest": {
+    "version": "1",
+    "rules": [
+      {
+        "id": "approval-box",
+        "pattern": "(?m)(Allow command\\?|Approve (this )?command|Yes, proceed)",
+        "status": "blocked"
+      },
+      {
+        "id": "thinking-line",
+        "pattern": "(?m)^\\s*(?:Thinking|Working|Running|Analyzing)\\b",
+        "status": "working"
+      },
+      {
+        "id": "composer-idle",
+        "pattern": "(?m)^\\s*>\\s*$",
+        "status": "idle"
+      }
+    ],
+    "signature": "witcode/codex/screen/v1"
+  },
+  "transcript": {
+    "adapter_id": "codex-jsonl",
+    "format": "jsonl",
+    "locate": "derived"
+  },
+  "capabilities": {
+    "can_prompt": true,
+    "can_approve": true,
+    "can_resume": true,
+    "can_stream_transcript": true
+  }
+}

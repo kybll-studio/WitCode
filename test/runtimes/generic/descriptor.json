@@ -1,0 +1,46 @@
+{
+  "id": "generic",
+  "display_name": "Generic Mock Agent",
+  "tags": ["external", "mock", "test"],
+  "detect": {
+    "process_names": ["mock-agent", "mock-agent.cmd"],
+    "env_hint": "WITCODE_MOCK_AGENT"
+  },
+  "launch": {
+    "argv": ["mock-agent.cmd"],
+    "cwd": "workspace"
+  },
+  "resume": {
+    "kind": "id",
+    "argv_template": ["mock-agent.cmd", "--resume", "{session_ref}"]
+  },
+  "state_sources": ["screen", "process"],
+  "screen_manifest": {
+    "version": "1",
+    "rules": [
+      {
+        "id": "mock-blocked",
+        "pattern": "(?m)^\\[state\\] blocked\\s*$",
+        "status": "blocked"
+      },
+      {
+        "id": "mock-working",
+        "pattern": "(?m)^\\[state\\] working\\s*$",
+        "status": "working"
+      },
+      {
+        "id": "mock-idle",
+        "pattern": "(?m)^\\[state\\] idle\\s*$",
+        "status": "idle"
+      }
+    ],
+    "signature": "witcode/generic/mock-screen/v1"
+  },
+  "transcript": null,
+  "capabilities": {
+    "can_prompt": true,
+    "can_approve": false,
+    "can_resume": true,
+    "can_stream_transcript": false
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@witcode/provider-node",
+  "version": "4.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@witcode/model-option-map": "workspace:*",
+    "@witcode/provider": "workspace:*",
+    "@witcode/shared": "workspace:*",
+    "zod": "4.6.5"
+  }
+}

@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/*",
+]
+exclude = ["src-tauri", "crates/witcode-browser-webview2"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+base64 = "0.22.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+tracing = "0.1.44"
+
+# Disk budget: line-table-only debug info keeps test PDBs small
+# (full debug info produced ~400 MB PDB per integration test binary).
+[profile.dev]
+debug = 1

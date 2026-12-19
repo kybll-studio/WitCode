@@ -1,0 +1,7 @@
+{
+  "name": "node-repl-host",
+  "version": "0.7.2",
+  "description": "Internal WitCode built-in plugin representing the native node_repl capability behind the js tool. Not user-facing: it carries no skill and is hidden from plugin store listings; Browser Use and Computer Use are separate built-in plugins.",
+  "author": { "name": "WitCode" },
+  "license": "Apache-2.0"
+}

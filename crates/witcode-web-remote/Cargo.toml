@@ -1,0 +1,16 @@
+[package]
+name = "witcode-web-remote"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure Rust core for WitCode Web remote control: controller state machine, one-time pairing codes, HMAC session tokens, Relay V2 frame codec, loopback transport and origin/query-ticket/limit checks"
+
+[dependencies]
+base64 = { workspace = true }
+getrandom = "0.3.3"
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.11.3"
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["net", "io-util"] }
