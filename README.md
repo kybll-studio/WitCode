@@ -58,40 +58,35 @@ WitCode 是一个本地优先的桌面 AI 编程 Agent 工作台：以 **Rust** 
 | 磁盘 | 安装包约 46 MB（安装后主程序约 113 MB）；运行数据随会话历史增长 |
 | 网络 | 仅访问你配置的模型供应商、你主动启用的网络工具，以及自动更新检查（GitHub Releases） |
 
-### 下载哪个安装包
+### 下载安装程序
 
 从 v1.0.0 起，WitCode 使用 [Velopack](https://github.com/velopack/velopack) 生成安装布局与更新包，并提供原生 Win32 安装向导管理安装：
 
-| 文件 | 用途 | 说明 |
-| --- | --- | --- |
-| `WitCode-win-Setup.exe` | **安装 / 更新统一入口**（推荐） | 原生 Win32 安装向导：可选择「为所有用户安装（需要管理员权限）」或「仅为我安装」，并自定义安装位置；安装后在安装目录生成 `uninstall.exe`，自动创建桌面与开始菜单快捷方式 |
-| `WitCode-win-Portable.zip` | 便携版 | 解压即用；不写入安装目录与卸载信息 |
-| `WitCode-win.msi` | MSI 安装包 | 双范围 MSI（`ALLUSERS` / `MSIINSTALLPERUSER`），供管理员用 `msiexec` 部署；安装向导内嵌同一份 MSI |
-| `WitCode-1.0.0-full.nupkg` | 完整更新包 | 应用自动更新与静默安装使用 |
-| `releases.win.json` · `assets.win.json` · `RELEASES` | 更新索引 | 应用自动检查更新时读取的 feed 清单 |
-| `SHA256SUMS.txt` | 校验值 | 全部发布产物的 SHA-256（小写十六进制） |
+**Release 仅提供 `WitCode-win-Setup.exe` 一个文件**（48,351,064 字节）：原生 Win32 安装向导，已内嵌 `WitCode-win.msi` 与 `uninstall.exe`。运行后可在向导中选择「为所有用户安装（需要管理员权限）」或「仅为我安装」，并自定义安装位置；安装后在安装目录生成 `uninstall.exe`，自动创建桌面与开始菜单快捷方式。
+
+> `WitCode-win.msi`、`WitCode-win-Portable.zip`、`WitCode-1.0.0-full.nupkg`、更新索引（`releases.win.json` / `assets.win.json` / `RELEASES`）与 `SHA256SUMS.txt` 仍由 `node scripts/build-installers.mjs` 在本地 `dist/1.0.0/` 生成，不随 Release 分发。
 
 - **安装范围与安装位置**：运行 `WitCode-win-Setup.exe`，在向导中选择「为所有用户安装（需要管理员权限）」或「仅为我安装」；默认安装位置分别为 `C:\Program Files\WitCode` 与 `%LocalAppData%\WitCode`（`current\` 为当前版本、`packages\` 为更新包缓存），也可直接编辑路径或点击「浏览...」选择自定义目录（支持含空格与中文的路径）；
 - **卸载**：安装目录下的 `uninstall.exe` 即卸载程序（图形向导，支持 `--silent`）；Windows「设置 → 应用」/ 控制面板中的卸载入口同样指向它；
 - **安装与升级**：检测到已有安装时，向导会自动选中原安装范围并预填原安装目录；已安装更高版本时会拒绝降级并提示先卸载；安装、升级、卸载都不会删除用户配置、会话数据库或工作区文件；
 - **静默安装**（批量部署）：`WitCode-win-Setup.exe --silent --scope all|current [--dir "<目录>"] [--log <日志>] [--result <结果文件>]`，退出码 `0` 成功、`1` 失败、`2` 参数错误；`WitCode-win-Setup.exe --help` 查看完整用法；静默卸载为 `<安装目录>\uninstall.exe --silent`；
-- **自动判断更新**：应用启动后在后台检查新版本（不阻塞窗口、不打断当前任务），发现新版本即静默下载完整更新包，并在下一次启动时由 Velopack 自动应用；更新后卸载项版本号随之更新，卸载入口仍为 `<安装目录>\uninstall.exe`。更新源不内嵌任何访问令牌；可用环境变量 `WITCODE_UPDATE_SOURCE` 指向自建 HTTP(S) feed 或本地目录，`WITCODE_DISABLE_UPDATE_CHECK=1` 临时关闭检查。
+- **自动判断更新**：应用启动后在后台检查新版本（不阻塞窗口、不打断当前任务），发现新版本即静默下载完整更新包，并在下一次启动时由 Velopack 自动应用；更新后卸载项版本号随之更新，卸载入口仍为 `<安装目录>\uninstall.exe`。更新源不内嵌任何访问令牌；可用环境变量 `WITCODE_UPDATE_SOURCE` 指向自建 HTTP(S) feed 或本地目录，`WITCODE_DISABLE_UPDATE_CHECK=1` 临时关闭检查。**注意**：v1.0.0 的 Release 只保留安装程序，不含 `releases.win.json` 与 `.nupkg` 更新 feed，因此默认配置下内置更新检查不会获取到新版本（只记录日志，不影响使用）；配置 `WITCODE_UPDATE_SOURCE` 或后续发布更新 feed 后才会实际下载更新。
 
 校验示例（PowerShell）：
 
 ```powershell
 Get-FileHash .\WitCode-win-Setup.exe -Algorithm SHA256
-Get-Content .\SHA256SUMS.txt
+# 1.0.0 应为 26ca2eefa4077e4130c0f9f1d22fbcc0af39b5a8805b939e20a82391b64cc4ed
 ```
 
 ### 首次启动
 
-1. 运行 `WitCode-win-Setup.exe` 完成安装（或解压便携版运行其中的主程序）；
+1. 运行 `WitCode-win-Setup.exe` 完成安装；
 2. 按首次引导完成初始化（语言、主题等基础偏好）；
 3. 打开 **设置 → 模型设置**，添加一个模型供应商：填写 Base URL、API Key 与模型 ID（Anthropic / OpenAI 兼容协议，以设置页模板与字段提示为准）；
 4. 回到对话输入区，在模型选择器里选中模型即可开始对话。
 
-> 代码签名：1.0.0 的 `WitCode-win-Setup.exe`、`WitCode-win.msi`、`uninstall.exe` 与主程序 `witcode-desktop.exe` 使用工作室自签名证书（签发者 `杭州空雨不流泪个人工作室 KYBLL .Inc`），证书尚未加入 Windows 根信任，首次运行可能出现 SmartScreen 提示，请核对文件哈希后放行。
+> 代码签名：1.0.0 的 `WitCode-win-Setup.exe`（及其内嵌的 `WitCode-win.msi`、`uninstall.exe`）与主程序 `witcode-desktop.exe` 使用工作室自签名证书（签发者 `杭州空雨不流泪个人工作室 KYBLL .Inc`），证书尚未加入 Windows 根信任，首次运行可能出现 SmartScreen 提示，请核对文件哈希后放行。
 
 ---
 
@@ -336,7 +331,7 @@ node scripts/build-installers.mjs
 
 常用参数：`--skip-build`、`--version <semver>`、`--out <dir>`、`--stage-dir <dir>`、`--release-notes <md>`、`--sign-sha1 <thumbprint>`、`--help`。签名示例：`node scripts/build-installers.mjs --skip-build --sign-sha1 <40 位证书 SHA-1 指纹>`。
 
-**发布更新 feed**：把输出目录内的 Velopack 产物（至少 `releases.win.json` 与 `WitCode-<version>-full.nupkg`，建议全部文件）上传到 GitHub Releases（默认更新源 `https://github.com/kybll-studio/WitCode`；源码中的备用源为 `https://git.kybll.cn/ZMCNET/WitCode`，不携带令牌）即可被 `UpdateManager` 读取。可用 `vpk upload github --outputDir dist/<version> --channel win --repoUrl <url> --token <token> --publish` 上传（令牌仅通过环境变量/CI 注入，不要写进仓库）。
+**发布更新 feed（可选）**：内置自动更新需要更新源提供 Velopack 产物（至少 `releases.win.json` 与 `WitCode-<version>-full.nupkg`）。默认更新源为 GitHub Releases（`https://github.com/kybll-studio/WitCode`），备用源为 `https://git.kybll.cn/ZMCNET/WitCode`（不携带令牌）；如需启用内置自动更新，可将这些文件上传到更新源（如 `vpk upload github --outputDir dist/<version> --channel win --repoUrl <url> --token <token> --publish`，令牌仅通过环境变量/CI 注入），或通过 `WITCODE_UPDATE_SOURCE` 指向自建 HTTP(S) feed / 本地目录。当前 v1.0.0 的 Release 仅保留 `WitCode-win-Setup.exe`，未上传更新 feed，因此默认配置下内置自动更新不会获取新版本。
 
 > 调试自动更新：设置 `WITCODE_UPDATE_SOURCE` 为本地目录或 HTTP(S) feed 地址即可覆盖默认源；设置 `WITCODE_DISABLE_UPDATE_CHECK=1` 可临时跳过启动检查。若网络受限，可在打包环境变量中设置 `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`（不要把代理地址或凭据写入仓库）。
 
@@ -370,11 +365,11 @@ node scripts/bump-version.mjs 1.0.1
 
 ## 已知限制（1.0.0）
 
-- **平台**：仅交付 Windows x64 桌面安装包（Velopack + 原生安装向导：`WitCode-win-Setup.exe` 安装/卸载入口、`WitCode-win.msi`、便携版与更新包）；其他平台不在 1.0.0 验收范围内。
+- **平台**：仅交付 Windows x64 桌面安装程序，Release 仅提供 `WitCode-win-Setup.exe`（内嵌 `WitCode-win.msi` 与 `uninstall.exe`）；`WitCode-win.msi`、便携版与更新包等仅作为本地构建产物生成，不随 Release 分发。其他平台不在 1.0.0 验收范围内。
 - **WebView2**：Windows 11 已内置；Windows 10 如缺失需先安装 Microsoft Edge WebView2 Runtime（Setup 不带 WebView2 引导安装器）。
 - **自签名证书**：`WitCode-win-Setup.exe`、`WitCode-win.msi`、`uninstall.exe` 与主程序 `witcode-desktop.exe` 为工作室自签名，未加入根信任，SmartScreen 会提示未知发布者。
 - **管理员权限**：安装向导默认「为所有用户安装」，需要管理员权限并通过 UAC 提权；无管理员权限的账户请选择「仅为我安装」。
-- **自动更新**：应用启动后在后台检查 GitHub Releases（备用 Gitea 源不携带令牌，私有仓库时会静默回退）；无法访问更新源时只记录日志，不影响使用。无「立即重启更新」按钮，下载的更新在下次启动时自动应用。
+- **自动更新**：应用启动后在后台检查更新源（默认 GitHub Releases，备用 Gitea 源不携带令牌，私有仓库时会静默回退）；当前 v1.0.0 Release 仅保留 `WitCode-win-Setup.exe`，未附带 `releases.win.json` / `.nupkg` 更新 feed，因此默认配置下不会获取到更新，检查失败只记录日志、不影响使用。无「立即重启更新」按钮，配置 `WITCODE_UPDATE_SOURCE` 并发布更新 feed 后下载的更新在下次启动时自动应用。
 - **电脑控制**：`computer-use` 插件已内置、可发现、可开关并持久化，但原生桌面控制运行时（CUA 桥接与受控执行进程）尚未接线；1.0.0 中实际 CUA 调用按 fail-closed 返回不可用，不执行任何桌面控制。
 - **自主模式**：`guarded` 入口在 1.0.0 默认隐藏（`WITCODE_AUTONOMOUS_MODE_ENABLED = false`）；后端解析与权限策略保留，入口将在后续版本开放。
 - **远端与移动端**：远端设备、移动端日志拉取等协作入口未完整接入，1.0.0 以本机工作区为主。
