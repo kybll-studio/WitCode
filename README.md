@@ -20,6 +20,8 @@
 
 WitCode 是一个本地优先的桌面 AI 编程 Agent 工作台：以 **Rust** 为业务内核、**Tauri 2 + WebView2** 为桌面外壳、**React + TypeScript** 为界面，让模型在一个可审阅、可审批、可中断的执行流水线里读代码、改文件、跑命令、查资料、控制浏览器，并把会话、用量统计与偏好保存在本机。
 
+> **WitCode 是 ZCode 的 Rust 产物**——我们站在巨人的肩膀上，特别感谢 **[Z.AI](https://z.ai/)**、**[Bigmodel](https://bigmodel.cn/)**、**[智谱清言](https://chatglm.cn/)** 与 **[ZCode](https://github.com/zai-org/ZCode)**。WitCode 的界面基线取自 ZCode v4.0.0 开源代码（Apache-2.0），内核与桌面外壳由 Rust + Tauri 2 承载。
+
 它不是聊天套壳，而是一个完整的 Agent 宿主：
 
 - **模型可替换** —— 自由添加兼容协议的模型供应商，按模型选择思考强度；
@@ -261,7 +263,6 @@ flowchart LR
 ├─ test/                    # 测试资产：fixtures、演示场景、示例 Profile
 ├─ scripts/                 # 构建/发版脚本（安装包、版本号、契约提取）
 ├─ docs/assets/             # README 使用的公开图片资源
-├─ .github/ · .gitea/       # CI 工作流（fmt / clippy / test / 前端检查 / 桌面构建）
 ├─ Cargo.toml · Cargo.lock  # Rust workspace 清单
 ├─ package.json             # Tauri CLI 入口（npm）
 ├─ justfile                 # 可选任务入口（just check / dev / build）
@@ -276,7 +277,7 @@ flowchart LR
 
 - Windows 10 / 11 x64，MSVC Build Tools（C++ 生成工具）与 WebView2 Runtime；
 - Rust stable（`rust-toolchain.toml` 指定 stable，最低 1.88），组件 `rustfmt`、`clippy`；
-- Node.js ≥ 20.19（CI 使用 Node 22）与 npm；前端依赖使用 pnpm（CI 使用 pnpm 12）；
+- Node.js ≥ 20.19 与 npm；前端依赖使用 pnpm；
 - [Velopack](https://github.com/velopack/velopack) CLI `vpk` 1.x（打包安装器/更新包，`dotnet tool install -g vpk`，或下载后设置 `VPK_BIN`；需要 .NET 运行时，可用 `DOTNET_ROOT`/`PATH` 指定）；
 - [just](https://github.com/casey/just)（可选，用于快捷任务）。
 
@@ -331,7 +332,7 @@ node scripts/build-installers.mjs
 
 常用参数：`--skip-build`、`--version <semver>`、`--out <dir>`、`--stage-dir <dir>`、`--release-notes <md>`、`--sign-sha1 <thumbprint>`、`--help`。签名示例：`node scripts/build-installers.mjs --skip-build --sign-sha1 <40 位证书 SHA-1 指纹>`。
 
-**发布更新 feed（可选）**：内置自动更新需要更新源提供 Velopack 产物（至少 `releases.win.json` 与 `WitCode-<version>-full.nupkg`）。默认更新源为 GitHub Releases（`https://github.com/kybll-studio/WitCode`），备用源为 `https://git.kybll.cn/ZMCNET/WitCode`（不携带令牌）；如需启用内置自动更新，可将这些文件上传到更新源（如 `vpk upload github --outputDir dist/<version> --channel win --repoUrl <url> --token <token> --publish`，令牌仅通过环境变量/CI 注入），或通过 `WITCODE_UPDATE_SOURCE` 指向自建 HTTP(S) feed / 本地目录。当前 v1.0.0 的 Release 仅保留 `WitCode-win-Setup.exe`，未上传更新 feed，因此默认配置下内置自动更新不会获取新版本。
+**发布更新 feed（可选）**：内置自动更新需要更新源提供 Velopack 产物（至少 `releases.win.json` 与 `WitCode-<version>-full.nupkg`）。默认更新源为 GitHub Releases（`https://github.com/kybll-studio/WitCode`），备用源为 `https://git.kybll.cn/ZMCNET/WitCode`（不携带令牌）；如需启用内置自动更新，可将这些文件上传到更新源（如 `vpk upload github --outputDir dist/<version> --channel win --repoUrl <url> --token <token> --publish`，令牌仅通过环境变量注入），或通过 `WITCODE_UPDATE_SOURCE` 指向自建 HTTP(S) feed / 本地目录。当前 v1.0.0 的 Release 仅保留 `WitCode-win-Setup.exe`，未上传更新 feed，因此默认配置下内置自动更新不会获取新版本。
 
 > 调试自动更新：设置 `WITCODE_UPDATE_SOURCE` 为本地目录或 HTTP(S) feed 地址即可覆盖默认源；设置 `WITCODE_DISABLE_UPDATE_CHECK=1` 可临时跳过启动检查。若网络受限，可在打包环境变量中设置 `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`（不要把代理地址或凭据写入仓库）。
 
@@ -400,14 +401,17 @@ node scripts/bump-version.mjs 1.0.1
 本项目以 **Apache License 2.0** 发布，全文见 [LICENSE](LICENSE)。
 
 - Copyright 2026 杭州空雨不流泪个人工作室 KYBLL .Inc
-- `ui/vendor/witcode/` 下的只读依赖包来自上游开源项目（Apache-2.0），其许可证与第三方声明保留在 `ui/vendor/witcode/LICENSE` 与 `ui/vendor/witcode/NOTICE.md`，请一并遵守；
-- 其余第三方依赖（Rust crates、npm 包）适用各自仓库中的许可证；完整的第三方组件与使用风险说明见根目录 [NOTICE](NOTICE)。
+- 前端界面基线取自 [ZCode](https://github.com/zai-org/ZCode) v4.0.0（Apache-2.0）；`ui/vendor/witcode/` 下的只读依赖包来自上游开源项目（Apache-2.0），其许可证与第三方声明保留在 `ui/vendor/witcode/LICENSE` 与 `ui/vendor/witcode/NOTICE.md`，请一并遵守；
+- 其余第三方依赖（Rust crates、npm 包）适用各自仓库中的许可证；完整的第三方组件与使用风险说明见根目录 [NOTICE](NOTICE)；
+- WitCode 为独立开源项目，与 Z.AI、Bigmodel、智谱清言及 ZCode 官方无隶属或背书关系；相关名称与商标归其各自权利人所有。
 
 ---
 
 ## 致谢
 
-WitCode 站在许多优秀开源项目之上：
+WitCode 站在巨人的肩膀上。**特别感谢 [Z.AI](https://z.ai/)、[Bigmodel](https://bigmodel.cn/)、[智谱清言](https://chatglm.cn/) 与 [ZCode](https://github.com/zai-org/ZCode)** —— WitCode 是 ZCode 的 Rust 产物：界面基线直接取自 ZCode v4.0.0 开源代码（Apache-2.0），后端内核与桌面外壳由 Rust + Tauri 2 + WebView2 承载。感谢 ZCode 提供的开源基础、产品理念与交互设计，也感谢 Z.AI、Bigmodel 与智谱清言在模型与 AI 产品上的持续投入。
+
+此外，WitCode 也受益于许多优秀开源项目：
 
 - [Tauri](https://tauri.app/) 与 [WebView2](https://learn.microsoft.com/microsoft-edge/webview2/) —— 桌面外壳与浏览器内核；
 - [Velopack](https://github.com/velopack/velopack) —— Windows 安装器与自动更新框架；
